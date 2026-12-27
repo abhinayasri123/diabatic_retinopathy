@@ -18,7 +18,8 @@ router = APIRouter(prefix="/predictions", tags=["predictions"])
 
 from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-UPLOAD_DIR = os.path.abspath(PROJECT_ROOT / "uploads")
+IS_VERCEL = os.getenv("VERCEL") == "1" or os.getenv("VERCEL_ENV") is not None
+UPLOAD_DIR = "/tmp/uploads" if IS_VERCEL else os.path.abspath(PROJECT_ROOT / "uploads")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 

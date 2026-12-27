@@ -157,7 +157,7 @@ const PatientList = () => {
                     <td className="px-6 py-4 text-right whitespace-nowrap">
                       <Link 
                         to={`/patients/${patient.id}`}
-                        className="inline-flex items-center justify-center px-3 py-1.5 bg-[#191919] hover:bg-[#222222] border border-[#292929] hover:border-[#81958D] text-[#F5F0E6] font-semibold rounded-lg transition text-xs whitespace-nowrap"
+                        className="inline-flex items-center justify-center px-3 py-1.5 bg-[#EEF3F6] hover:bg-[#E4EDF2] border border-[#DCE4EA] hover:border-[#3373A5] text-[#1F2A33] font-semibold rounded-lg transition text-xs whitespace-nowrap"
                       >
                         View File
                       </Link>
@@ -178,12 +178,12 @@ const PatientList = () => {
 
       {/* Add Patient Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-[#1F2A33]/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="modal-surface rounded-xl p-6 max-w-md w-full space-y-4">
             <h3 className="text-lg font-bold text-white">Register New Patient</h3>
             <form onSubmit={handleCreatePatient} className="space-y-3 text-sm">
               <div>
-                <label className="block font-medium text-slate-300 mb-1">Patient ID / Code *</label>
+                <label className="block font-medium text-[#4F5A64] mb-1">Patient ID / Code *</label>
                 <input
                   type="text"
                   required
@@ -194,7 +194,7 @@ const PatientList = () => {
                 />
               </div>
               <div>
-                <label className="block font-medium text-slate-300 mb-1">Full Name *</label>
+                <label className="block font-medium text-[#4F5A64] mb-1">Full Name *</label>
                 <input
                   type="text"
                   required
@@ -206,7 +206,7 @@ const PatientList = () => {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-medium text-slate-300 mb-1">Date of Birth</label>
+                  <label className="block font-medium text-[#4F5A64] mb-1">Date of Birth</label>
                   <input
                     type="date"
                     value={newPatient.date_of_birth}
@@ -215,7 +215,7 @@ const PatientList = () => {
                   />
                 </div>
                 <div>
-                  <label className="block font-medium text-slate-300 mb-1">Sex</label>
+                  <label className="block font-medium text-[#4F5A64] mb-1">Sex</label>
                   <select
                     value={newPatient.sex}
                     onChange={e => setNewPatient({...newPatient, sex: e.target.value})}
@@ -228,7 +228,7 @@ const PatientList = () => {
                 </div>
               </div>
               <div>
-                <label className="block font-medium text-slate-300 mb-1">Contact Email</label>
+                <label className="block font-medium text-[#4F5A64] mb-1">Contact Email</label>
                 <input
                   type="email"
                   placeholder="patient@example.com"
@@ -237,11 +237,11 @@ const PatientList = () => {
                   className="w-full px-3 py-2 border rounded-lg text-white"
                 />
               </div>
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-700/50">
+              <div className="flex justify-end gap-2 pt-3 border-t border-[#C9D5DE]/50">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 border border-slate-700 rounded-lg text-slate-300 hover:bg-slate-800"
+                  className="px-4 py-2 border border-[#C9D5DE] rounded-lg text-[#4F5A64] hover:bg-[#EEF3F6]"
                 >
                   Cancel
                 </button>

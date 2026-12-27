@@ -209,7 +209,7 @@ const Explainability = () => {
                       onError={() => setFundusImgError(true)}
                     />
                   ) : (
-                    <div className="flex flex-col items-center justify-center text-rose-400 p-4 text-center">
+                    <div className="flex flex-col items-center justify-center text-[#F4A59F] p-4 text-center">
                       <AlertTriangle className="w-8 h-8 mb-1.5 text-rose-500" />
                       <span className="text-xs font-semibold">Image Unavailable</span>
                       <span className="text-[10px] text-slate-400 mt-0.5">Original photograph missing or unreadable on disk.</span>
@@ -224,7 +224,7 @@ const Explainability = () => {
               {/* Grad-CAM Saliency */}
               <div className="border border-slate-200 rounded-lg p-3 bg-slate-900 text-center">
                 <div className="flex justify-between items-center mb-2 px-1">
-                  <p className="text-xs font-semibold text-primary-300">Grad-CAM Class Activation Overlay</p>
+                  <p className="text-xs font-semibold text-[#9AC8DB]">Grad-CAM Class Activation Overlay</p>
                   <button
                     onClick={() => handleGenerateGradcam()}
                     disabled={generatingGradcam || !image}

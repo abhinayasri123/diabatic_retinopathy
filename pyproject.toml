@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dr-screening-portal"
+version = "2.0.0"
+description = "Privacy-Preserving Diabetic Retinopathy Screening Platform"
+requires-python = ">=3.10"
+
+[tool.vercel]
+entrypoint = "backend.main:app"

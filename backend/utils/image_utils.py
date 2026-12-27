@@ -18,7 +18,8 @@ def validate_image_file(file: UploadFile) -> bool:
     return ext in ALLOWED_EXTENSIONS
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-UPLOAD_DIR = os.path.abspath(PROJECT_ROOT / "uploads")
+IS_VERCEL = os.getenv("VERCEL") == "1" or os.getenv("VERCEL_ENV") is not None
+UPLOAD_DIR = "/tmp/uploads" if IS_VERCEL else os.path.abspath(PROJECT_ROOT / "uploads")
 
 def save_upload_file(upload_file: UploadFile, upload_dir: str = None) -> str:
     """Save an uploaded file to the specified directory and return the path."""

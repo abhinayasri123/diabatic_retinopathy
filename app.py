@@ -14,6 +14,9 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+# Export FastAPI app instance so both backend.main:app and app:app resolve to the exact same app
+from backend.main import app
+
 if __name__ == "__main__":
     print("=" * 60)
     print("Starting DR Screening Portal...")

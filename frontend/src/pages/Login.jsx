@@ -52,29 +52,29 @@ const Login = () => {
     <div className="min-h-screen bg-transparent flex flex-col justify-center py-10 sm:px-6 lg:px-8 relative overflow-hidden">
       <div className="relative z-10 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
         
-        {/* Portal Header */}
-        <div className="text-center bg-[#121212]/95 backdrop-blur-md p-6 rounded-xl border border-[#292929] shadow-lg">
-          <div className="inline-flex items-center justify-center p-3 bg-[#191919] rounded-xl text-[#81958D] border border-[#292929]">
-            <Activity className="w-8 h-8 text-[#81958D]" />
+        {/* Portal Header — Huvitz Clinical Teal Band */}
+        <div className="text-center bg-[#6FA3B6] p-6 rounded-t-2xl border border-[#5D94A8] border-b-0 shadow-md">
+          <div className="inline-flex items-center justify-center p-3 bg-white rounded-xl text-[#3373A5] border border-white/80 shadow-sm">
+            <Activity className="w-8 h-8 text-[#3373A5]" />
           </div>
-          <h1 className="mt-3 text-center text-2xl font-bold text-[#F5F0E6] tracking-tight">
+          <h1 className="mt-3 text-center text-2xl font-extrabold text-white tracking-tight">
             Clinex AI
           </h1>
-          <p className="mt-1 text-center text-xs font-normal text-[#D0CCC3]">
+          <p className="mt-1 text-center text-xs font-medium text-white/90">
             Diabetic Retinopathy Clinical Screening Portal
           </p>
-          <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-medium bg-[#191919] text-[#81958D] border border-[#292929]">
-            <Shield className="w-3 h-3 text-[#81958D]" />
+          <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/95 text-[#3373A5] shadow-sm">
+            <Shield className="w-3 h-3 text-[#3373A5]" />
             <span>EfficientNet-B3 Radiographic Engine</span>
           </div>
         </div>
 
-        {/* Form Card */}
-        <div className="mt-5 bg-[#121212]/95 backdrop-blur-md py-6 px-6 rounded-xl border border-[#292929] sm:px-8 shadow-xl">
+        {/* Form Card — Pure Clinical White */}
+        <div className="bg-white py-6 px-6 rounded-b-2xl border border-[#DCE4EA] sm:px-8 shadow-xl">
           
           {/* Preset Role Quick Selectors */}
           <div className="mb-5">
-            <label className="block text-[11px] font-semibold text-[#85817A] uppercase tracking-wider mb-2">
+            <label className="block text-[11px] font-semibold text-[#75828E] uppercase tracking-wider mb-2">
               Select Demo Role Account:
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -87,12 +87,12 @@ const Login = () => {
                     onClick={() => selectRolePreset(r)}
                     className={`px-3 py-2 text-left rounded-lg text-xs transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#191919] border border-[#81958D] text-[#F5F0E6]'
-                        : 'bg-[#0F0F0F] hover:bg-[#191919] border border-[#292929] text-[#85817A]'
+                        ? 'bg-[#EAF2F6] border border-[#3373A5] text-[#1F2A33]'
+                        : 'bg-[#F4F7F9] hover:bg-[#EAF2F6] border border-[#DCE4EA] text-[#4F5A64]'
                     }`}
                   >
-                    <div className="font-semibold text-[#F5F0E6]">{r.label}</div>
-                    <div className="text-[10px] text-[#85817A] truncate">{r.desc}</div>
+                    <div className="font-semibold text-[#1F2A33]">{r.label}</div>
+                    <div className="text-[10px] text-[#75828E] truncate">{r.desc}</div>
                   </button>
                 )
               })}
@@ -101,8 +101,8 @@ const Login = () => {
 
           {/* Error Banner */}
           {errorMsg && (
-            <div className="mb-5 bg-rose-500/10 border border-rose-500/25 text-[#F87171] px-3.5 py-2.5 rounded-lg text-xs flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 text-[#F87171] flex-shrink-0 mt-0.5" />
+            <div className="mb-5 bg-[#FCEAE9] border border-[#F4C4C0] text-[#B42318] px-3.5 py-2.5 rounded-lg text-xs flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 text-[#B42318] flex-shrink-0 mt-0.5" />
               <div className="flex-1">{errorMsg}</div>
             </div>
           )}
@@ -110,9 +110,9 @@ const Login = () => {
           {/* Form */}
           <form className="space-y-4" onSubmit={handleSubmit}>
             <div>
-              <label className="block text-xs font-medium text-[#D0CCC3]">Email Address</label>
+              <label className="block text-xs font-medium text-[#4F5A64]">Email Address</label>
               <div className="mt-1 relative rounded-md">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#85817A]">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#6FA3B6]">
                   <Mail className="h-4 w-4" />
                 </div>
                 <input
@@ -121,15 +121,15 @@ const Login = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@hospital.org"
-                  className="block w-full pl-9 pr-3 py-2 bg-[#0F0F0F] border border-[#292929] rounded-lg text-[#F5F0E6] placeholder-[#85817A] focus:outline-none focus:border-[#81958D] text-xs"
+                  className="block w-full pl-9 pr-3 py-2 bg-white border border-[#C9D5DE] rounded-lg text-[#1F2A33] placeholder-[#8E9AA4] focus:outline-none focus:border-[#3373A5] text-xs"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#D0CCC3]">Password</label>
+              <label className="block text-xs font-medium text-[#4F5A64]">Password</label>
               <div className="mt-1 relative rounded-md">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#85817A]">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#6FA3B6]">
                   <Lock className="h-4 w-4" />
                 </div>
                 <input
@@ -138,21 +138,21 @@ const Login = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="block w-full pl-9 pr-3 py-2 bg-[#0F0F0F] border border-[#292929] rounded-lg text-[#F5F0E6] placeholder-[#85817A] focus:outline-none focus:border-[#81958D] text-xs"
+                  className="block w-full pl-9 pr-3 py-2 bg-white border border-[#C9D5DE] rounded-lg text-[#1F2A33] placeholder-[#8E9AA4] focus:outline-none focus:border-[#3373A5] text-xs"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#D0CCC3]">Authorized Clinical Role</label>
+              <label className="block text-xs font-medium text-[#4F5A64]">Authorized Clinical Role</label>
               <div className="mt-1 relative rounded-md">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#85817A]">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#6FA3B6]">
                   <UserCheck className="h-4 w-4" />
                 </div>
                 <select
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  className="block w-full pl-9 pr-3 py-2 bg-[#0F0F0F] border border-[#292929] rounded-lg text-[#F5F0E6] focus:outline-none focus:border-[#81958D] text-xs"
+                  className="block w-full pl-9 pr-8 py-2 bg-white border border-[#C9D5DE] rounded-lg text-[#1F2A33] focus:outline-none focus:border-[#3373A5] text-xs appearance-auto"
                 >
                   <option value="clinician">Clinician (Review & Screening)</option>
                   <option value="admin">Administrator / Lead Researcher</option>
@@ -166,11 +166,11 @@ const Login = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex justify-center items-center py-2.5 px-4 rounded-lg text-xs font-semibold text-[#111111] bg-[#E8E1D5] hover:bg-[#F5F0E6] border border-[#E8E1D5] disabled:opacity-50 transition-colors cursor-pointer"
+                className="w-full flex justify-center items-center py-2.5 px-4 rounded-lg text-xs font-semibold text-white bg-[#3373A5] hover:bg-[#265D88] border border-[#3373A5] disabled:opacity-50 transition-colors cursor-pointer shadow-sm"
               >
                 {loading ? (
                   <span className="flex items-center gap-2">
-                    <svg className="animate-spin h-3.5 w-3.5 text-[#111111]" viewBox="0 0 24 24" fill="none">
+                    <svg className="animate-spin h-3.5 w-3.5 text-white" viewBox="0 0 24 24" fill="none">
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
                     </svg>
@@ -184,8 +184,8 @@ const Login = () => {
           </form>
 
           {/* Security & Regulatory Notice */}
-          <div className="mt-5 border-t border-[#292929] pt-3 text-center">
-            <p className="text-[10px] text-[#85817A] leading-relaxed">
+          <div className="mt-5 border-t border-[#DCE4EA] pt-3 text-center">
+            <p className="text-[10px] text-[#75828E] leading-relaxed">
               Confidential Medical Information &mdash; Authorized healthcare personnel only.
               All actions are monitored and audit-logged in compliance with HIPAA/GDPR.
             </p>

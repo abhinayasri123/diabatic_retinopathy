@@ -30,14 +30,18 @@ env/
 venv/
 ENV/
 
-# PyTorch checkpoints (allow verified production model weights, ignore arbitrary training dumps)
-checkpoints/*
-!checkpoints/.gitkeep
+# PyTorch checkpoints (exclude arbitrary weights, but whitelist essential trained models <50MB)
+checkpoints/*.pth
+checkpoints/*.pt
 !checkpoints/best_cnn_model.pth
-!checkpoints/retinal_detector.pth
 !checkpoints/best_multimodal_model.pth
 !checkpoints/federated_global_model.pth
-checkpoints/*.pt
+!checkpoints/retinal_detector.pth
+!checkpoints/.gitkeep
+
+# Exclude unused 4K raw videos exceeding GitHub 100MB limit
+**/14358664_*.mp4
+**/16888536_*.mp4
 
 # Database
 *.db
@@ -47,16 +51,9 @@ checkpoints/*.pt
 uploads/*
 !uploads/.gitkeep
 
-# Reports (generated patient reports — never commit)
-reports/*
-!reports/.gitkeep
-
-# Logs and binaries
+# Logs
 logs/*
 !logs/.gitkeep
-*.log
-cloudflared.exe
-*.bak
 
 # Data (download separately per dataset license)
 data/retinal/train/*
@@ -66,8 +63,16 @@ data/retinal/test/*
 
 # Frontend
 node_modules/
-frontend/dist/
 frontend/.env
+# Track built frontend distribution for single-server Vercel deployment
+!frontend/dist/
+!frontend/dist/**
+
+# Exclude unused 4K raw videos exceeding GitHub 100MB limit
+**/14358664_*.mp4
+**/16888536_*.mp4
+frontend/dist/videos/14358664_*.mp4
+frontend/dist/videos/16888536_*.mp4
 
 # Jupyter
 .ipynb_checkpoints/

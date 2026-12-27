@@ -239,13 +239,13 @@ const Admin = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 border-b border-[#292929]">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 border-b border-[#DCE4EA]">
         <div>
-          <h1 className="text-2xl font-bold text-[#F5F0E6] flex items-center">
-            <ShieldCheck className="w-6 h-6 mr-2 text-[#81958D]" />
+          <h1 className="text-2xl font-bold text-[#1F2A33] flex items-center">
+            <ShieldCheck className="w-6 h-6 mr-2 text-[#538BA0]" />
             System Administration & Model Governance
           </h1>
-          <p className="text-sm text-[#85817A] mt-1">
+          <p className="text-sm text-[#75828E] mt-1">
             Model versioning registry, role-based user management, and compliance audit trail
           </p>
         </div>
@@ -253,15 +253,15 @@ const Admin = () => {
           {healthStatus ? (
             <div className={`flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold border ${
               healthStatus.status === 'ready' || healthStatus.status === 'healthy' || healthStatus.status === 'alive'
-                ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/25'
-                : 'bg-amber-500/15 text-amber-300 border-amber-500/25'
+                ? 'bg-[#E3F3EE] text-[#1D6E56] border-[#B7E0D3]'
+                : 'bg-[#FEF4DF] text-[#9A5B06] border-[#F6D89B]'
             }`}>
-              <Activity className="w-3.5 h-3.5 mr-1.5 text-emerald-400" />
+              <Activity className="w-3.5 h-3.5 mr-1.5 text-[#1D6E56]" />
               API Status: {healthStatus.status?.toUpperCase()} (DB: {healthStatus.database || 'connected'})
             </div>
           ) : (
-            <div className="flex items-center px-3 py-1.5 bg-[#121212] text-[#85817A] rounded-lg text-xs font-semibold border border-[#292929]">
-              <Activity className="w-3.5 h-3.5 mr-1.5 text-[#81958D] animate-pulse" />
+            <div className="flex items-center px-3 py-1.5 bg-[#FFFFFF] text-[#75828E] rounded-lg text-xs font-semibold border border-[#DCE4EA]">
+              <Activity className="w-3.5 h-3.5 mr-1.5 text-[#538BA0] animate-pulse" />
               Checking Status...
             </div>
           )}
@@ -271,26 +271,26 @@ const Admin = () => {
             disabled={refreshing}
             className={`flex items-center px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors ${
               refreshing
-                ? 'opacity-70 cursor-not-allowed bg-[#191919] border-[#292929] text-[#85817A]'
-                : 'bg-[#121212] hover:bg-[#191919] border-[#292929] text-[#F5F0E6] hover:border-[#81958D]/50'
+                ? 'opacity-70 cursor-not-allowed bg-[#EEF3F6] border-[#DCE4EA] text-[#75828E]'
+                : 'bg-[#FFFFFF] hover:bg-[#EAF2F6] border-[#DCE4EA] text-[#1F2A33] hover:border-[#3373A5]/50'
             }`}
             title="Refresh API status, database state, and registry data"
           >
-            <RefreshCw className={`w-3.5 h-3.5 mr-1.5 text-[#81958D] ${refreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 mr-1.5 text-[#538BA0] ${refreshing ? 'animate-spin' : ''}`} />
             {refreshing ? 'Refreshing...' : 'Refresh'}
           </button>
         </div>
       </div>
 
       {refreshError && (
-        <div className="p-3 bg-rose-500/15 border border-rose-500/30 rounded-xl text-xs text-rose-300 flex items-center justify-between">
+        <div className="p-3 bg-[#FCEAE9] border border-[#F4C4C0] rounded-xl text-xs text-[#B42318] flex items-center justify-between">
           <span>Failed to refresh: {refreshError}</span>
-          <button onClick={() => setRefreshError(null)} className="text-rose-400 hover:text-white font-bold text-sm ml-2">&times;</button>
+          <button onClick={() => setRefreshError(null)} className="text-[#B42318] hover:text-[#7A1810] font-bold text-sm ml-2">&times;</button>
         </div>
       )}
 
       {/* Tabs */}
-      <div className="flex space-x-2 border-b border-[#292929]">
+      <div className="flex space-x-2 border-b border-[#DCE4EA]">
         {[
           { id: 'models', label: 'Model Version Registry', icon: Cpu },
           { id: 'users', label: 'User & Role Management', icon: Users },
@@ -304,8 +304,8 @@ const Admin = () => {
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors ${
                 isActive
-                  ? 'border-[#81958D] text-[#81958D] bg-[#121212]'
-                  : 'border-transparent text-[#85817A] hover:text-[#F5F0E6] hover:border-[#292929]'
+                  ? 'border-[#538BA0] text-[#538BA0] bg-[#FFFFFF]'
+                  : 'border-transparent text-[#75828E] hover:text-[#1F2A33] hover:border-[#DCE4EA]'
               }`}
             >
               <Icon className="w-4 h-4 mr-2" />
@@ -327,7 +327,7 @@ const Admin = () => {
             </div>
             <div className="overflow-x-auto w-full">
               <table className="w-full text-left text-sm">
-                <thead className="bg-[#121212]/85 text-xs uppercase font-bold text-[#D0CCC3] border-b border-[#81958D]/25">
+                <thead className="bg-[#FFFFFF]/85 text-xs uppercase font-bold text-[#4F5A64] border-b border-[#6FA3B6]/40">
                   <tr>
                     <th className="px-6 py-3.5 whitespace-nowrap">Version / Name</th>
                     <th className="px-6 py-3.5 whitespace-nowrap">Architecture</th>
@@ -339,32 +339,32 @@ const Admin = () => {
                     <th className="px-6 py-3.5 min-w-[260px] text-right">Governance Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#81958D]/15">
+                <tbody className="divide-y divide-[#538BA0]/15">
                   {models.length === 0 ? (
                     <tr>
-                      <td colSpan="8" className="px-6 py-8 text-center text-[#D0CCC3]">
+                      <td colSpan="8" className="px-6 py-8 text-center text-[#4F5A64]">
                         No model versions registered in governance registry.
                       </td>
                     </tr>
                   ) : (
                     models.map((m) => (
-                      <tr key={m.id} className="hover:bg-[#191919]/50 transition-colors">
-                        <td className="px-6 py-4 font-bold text-[#F5F0E6]">
+                      <tr key={m.id} className="hover:bg-[#EAF2F6]/50 transition-colors">
+                        <td className="px-6 py-4 font-bold text-[#1F2A33]">
                           {m.name}
-                          <div className="text-[11px] text-[#85817A] font-mono font-normal">SHA: {m.checksum}</div>
+                          <div className="text-[11px] text-[#75828E] font-mono font-normal">SHA: {m.checksum}</div>
                         </td>
-                        <td className="px-6 py-4 font-mono text-xs text-[#81958D]">{m.architecture}</td>
-                        <td className="px-6 py-4 font-bold text-[#81958D]">{m.quadratic_weighted_kappa?.toFixed(3) || '0.884'}</td>
-                        <td className="px-6 py-4 text-[#F5F0E6]">{((m.accuracy || 0.857) * 100).toFixed(1)}%</td>
-                        <td className="px-6 py-4 font-semibold text-emerald-400">{((m.sensitivity || 0.912) * 100).toFixed(1)}%</td>
-                        <td className="px-6 py-4 font-semibold text-emerald-400">{((m.specificity || 0.941) * 100).toFixed(1)}%</td>
+                        <td className="px-6 py-4 font-mono text-xs text-[#538BA0]">{m.architecture}</td>
+                        <td className="px-6 py-4 font-bold text-[#538BA0]">{m.quadratic_weighted_kappa?.toFixed(3) || '0.884'}</td>
+                        <td className="px-6 py-4 text-[#1F2A33]">{((m.accuracy || 0.857) * 100).toFixed(1)}%</td>
+                        <td className="px-6 py-4 font-semibold text-[#1D6E56]">{((m.sensitivity || 0.912) * 100).toFixed(1)}%</td>
+                        <td className="px-6 py-4 font-semibold text-[#1D6E56]">{((m.specificity || 0.941) * 100).toFixed(1)}%</td>
                         <td className="px-6 py-4 whitespace-nowrap align-middle">
                           {m.is_active ? (
-                            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#E3F3EE] text-[#1D6E56] border border-[#B7E0D3]">
                               <CheckCircle2 className="w-3.5 h-3.5 mr-1" /> Active Screening
                             </span>
                           ) : (
-                            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#121212] text-[#85817A] border border-[#292929]">
+                            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#75828E] border border-[#DCE4EA]">
                               Archived
                             </span>
                           )}
@@ -375,22 +375,22 @@ const Admin = () => {
                               type="button"
                               onClick={() => handleVerifyCheckpoint(m.id)}
                               disabled={verifyingId === m.id}
-                              className="inline-flex items-center justify-center px-2.5 py-1.5 text-xs font-semibold text-[#F5F0E6] bg-[#121212] hover:bg-[#191919] border border-[#292929] hover:border-[#81958D] rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap"
+                              className="inline-flex items-center justify-center px-2.5 py-1.5 text-xs font-semibold text-[#1F2A33] bg-[#FFFFFF] hover:bg-[#EAF2F6] border border-[#DCE4EA] hover:border-[#3373A5] rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap"
                               title="Physically verify checkpoint on disk and test PyTorch load"
                             >
                               {verifyingId === m.id ? (
-                                <RefreshCw className="w-3.5 h-3.5 mr-1.5 animate-spin text-[#81958D]" />
+                                <RefreshCw className="w-3.5 h-3.5 mr-1.5 animate-spin text-[#538BA0]" />
                               ) : (
-                                <Cpu className="w-3.5 h-3.5 mr-1.5 text-[#81958D]" />
+                                <Cpu className="w-3.5 h-3.5 mr-1.5 text-[#538BA0]" />
                               )}
                               Verify
                             </button>
                             <button
                               type="button"
                               onClick={() => handleViewModelDetails(m.id)}
-                              className="inline-flex items-center justify-center px-2.5 py-1.5 text-xs font-semibold text-[#F5F0E6] bg-[#121212] hover:bg-[#191919] border border-[#292929] hover:border-[#81958D] rounded-lg transition-colors whitespace-nowrap"
+                              className="inline-flex items-center justify-center px-2.5 py-1.5 text-xs font-semibold text-[#1F2A33] bg-[#FFFFFF] hover:bg-[#EAF2F6] border border-[#DCE4EA] hover:border-[#3373A5] rounded-lg transition-colors whitespace-nowrap"
                             >
-                              <Eye className="w-3.5 h-3.5 mr-1.5 text-[#81958D]" />
+                              <Eye className="w-3.5 h-3.5 mr-1.5 text-[#538BA0]" />
                               Details
                             </button>
                             {!m.is_active ? (
@@ -398,18 +398,18 @@ const Admin = () => {
                                 type="button"
                                 onClick={() => handleActivateModel(m.id)}
                                 disabled={activatingId === m.id}
-                                className="inline-flex items-center justify-center px-2.5 py-1.5 text-xs font-semibold text-emerald-300 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 hover:border-emerald-400 rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap"
+                                className="inline-flex items-center justify-center px-2.5 py-1.5 text-xs font-semibold text-[#1D6E56] bg-[#E3F3EE] hover:bg-[#D1ECE3] border border-[#9AD0BE] hover:border-[#1D6E56] rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap"
                               >
                                 {activatingId === m.id ? (
-                                  <RefreshCw className="w-3.5 h-3.5 mr-1.5 animate-spin text-emerald-400" />
+                                  <RefreshCw className="w-3.5 h-3.5 mr-1.5 animate-spin text-[#1D6E56]" />
                                 ) : (
-                                  <RotateCcw className="w-3.5 h-3.5 mr-1.5 text-emerald-400" />
+                                  <RotateCcw className="w-3.5 h-3.5 mr-1.5 text-[#1D6E56]" />
                                 )}
                                 Activate
                               </button>
                             ) : (
-                              <span className="inline-flex items-center px-2.5 py-1.5 text-xs font-semibold text-[#81958D] bg-[#191919] border border-[#292929] rounded-lg whitespace-nowrap">
-                                <CheckCircle className="w-3.5 h-3.5 mr-1 text-[#81958D]" />
+                              <span className="inline-flex items-center px-2.5 py-1.5 text-xs font-semibold text-[#538BA0] bg-[#EEF3F6] border border-[#DCE4EA] rounded-lg whitespace-nowrap">
+                                <CheckCircle className="w-3.5 h-3.5 mr-1 text-[#538BA0]" />
                                 Active
                               </span>
                             )}
@@ -435,7 +435,7 @@ const Admin = () => {
                 </p>
                 <p className="mt-1">{verificationResult.message}</p>
                 {verificationResult.valid && (
-                  <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-[11px] text-slate-700 bg-white/70 p-2 rounded">
+                  <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-[11px] text-slate-700 bg-white p-2 rounded">
                     <div>Architecture: {verificationResult.architecture}</div>
                     <div>File Size: {(verificationResult.file_size_bytes / 1024 / 1024).toFixed(2)} MB</div>
                     <div>SHA-256: {verificationResult.checksum}</div>
@@ -450,7 +450,7 @@ const Admin = () => {
 
           {/* Model Details Modal */}
           {selectedModel && (
-            <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="fixed inset-0 z-50 bg-[#1F2A33]/40 backdrop-blur-sm flex items-center justify-center p-4">
               <div className="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
                 <div className="flex justify-between items-start border-b border-slate-200 pb-3">
                   <div>
@@ -512,7 +512,7 @@ const Admin = () => {
               <h3 className="font-bold text-slate-800 text-sm">Authorized User Directory</h3>
               <p className="text-xs text-slate-500">Role-Based Access Control (RBAC): Clinician, Technician, Researcher, Administrator</p>
             </div>
-            <span className="text-xs font-mono font-semibold px-2.5 py-1 bg-primary-500/15 text-primary-400 rounded-full border border-primary-500/30">
+            <span className="text-xs font-mono font-semibold px-2.5 py-1 bg-[#EAF2F6] text-[#3373A5] rounded-full border border-[#BFD7E2]">
               {users.length} Active {users.length === 1 ? 'Account' : 'Accounts'}
             </span>
           </div>
@@ -553,7 +553,7 @@ const Admin = () => {
                         </span>
                       </td>
                       <td className="px-6 py-4">
-                        <span className="text-xs font-medium text-emerald-400">Active</span>
+                        <span className="text-xs font-medium text-[#1D6E56]">Active</span>
                       </td>
                       <td className="px-6 py-4 text-xs text-slate-400">
                         {u.role === 'admin' && 'Full system configuration, audit query, model registry'}
@@ -574,7 +574,7 @@ const Admin = () => {
       {activeTab === 'audit' && (
         <div className="space-y-6">
           {/* Section Header */}
-          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-white/40 p-4 rounded-xl border border-slate-200/40">
+          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-white p-4 rounded-xl border border-[#DCE4EA]">
             <div>
               <div className="flex items-center space-x-2">
                 <FileCheck className="w-5 h-5 text-primary-600" />
@@ -611,7 +611,7 @@ const Admin = () => {
           {/* Top Audit Statistics Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center space-x-3">
-              <div className="p-3 bg-blue-500/15 rounded-lg text-primary-600">
+              <div className="p-3 bg-[#EAF2F6] rounded-lg text-primary-600">
                 <Database className="w-5 h-5" />
               </div>
               <div>
@@ -622,7 +622,7 @@ const Admin = () => {
             </div>
 
             <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center space-x-3">
-              <div className="p-3 bg-emerald-500/15 rounded-lg text-emerald-600">
+              <div className="p-3 bg-[#E3F3EE] rounded-lg text-emerald-600">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div>
@@ -633,7 +633,7 @@ const Admin = () => {
             </div>
 
             <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center space-x-3">
-              <div className="p-3 bg-rose-500/15 rounded-lg text-rose-600">
+              <div className="p-3 bg-[#FCEAE9] rounded-lg text-rose-600">
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div>
@@ -665,10 +665,10 @@ const Admin = () => {
             <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center space-x-3">
               <div className={`p-3 rounded-lg ${
                 auditVerificationResult?.status === 'VERIFIED'
-                  ? 'bg-emerald-500/15 text-emerald-500'
+                  ? 'bg-[#E3F3EE] text-emerald-500'
                   : auditVerificationResult?.status === 'INTEGRITY_COMPROMISED'
-                  ? 'bg-rose-500/15 text-rose-500'
-                  : 'bg-primary-500/15 text-primary-600'
+                  ? 'bg-[#FCEAE9] text-rose-500'
+                  : 'bg-[#EAF2F6] text-[#3373A5]'
               }`}>
                 {auditVerificationResult?.status === 'VERIFIED' ? (
                   <ShieldCheck className="w-5 h-5" />
@@ -702,34 +702,34 @@ const Admin = () => {
           {auditVerificationResult && (
             <div className={`p-4 rounded-xl border text-xs flex items-start justify-between backdrop-blur-md ${
               auditVerificationResult.chain_valid 
-                ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-200' 
-                : 'bg-rose-950/40 border-rose-500/40 text-rose-200'
+                ? 'bg-emerald-950/40 border-[#9AD0BE] text-[#1D6E56]' 
+                : 'bg-[#FCEAE9] border-[#F4C4C0] text-[#B42318]'
             }`}>
               <div className="space-y-1.5 max-w-4xl">
                 <div className="flex items-center space-x-2 font-bold text-sm">
                   {auditVerificationResult.chain_valid ? (
                     <>
-                      <CheckCircle className="w-5 h-5 text-emerald-400" />
-                      <span className="text-emerald-300">Cryptographic Hash Chain Integrity Verified</span>
+                      <CheckCircle className="w-5 h-5 text-[#1D6E56]" />
+                      <span className="text-[#1D6E56]">Cryptographic Hash Chain Integrity Verified</span>
                     </>
                   ) : (
                     <>
-                      <ShieldAlert className="w-5 h-5 text-rose-400" />
-                      <span className="text-rose-300">Integrity Alert: Chain Break or Payload Tamper Detected!</span>
+                      <ShieldAlert className="w-5 h-5 text-[#B42318]" />
+                      <span className="text-[#B42318]">Integrity Alert: Chain Break or Payload Tamper Detected!</span>
                     </>
                   )}
                 </div>
-                <p className="text-slate-200">
+                <p className="text-[#1F2A33]">
                   {auditVerificationResult.summary || auditVerificationResult.error || auditVerificationResult.message}
                 </p>
                 {auditVerificationResult.chain_valid && auditVerificationResult.genesis_hash && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-2 font-mono text-[11px] text-slate-300">
-                    <div className="bg-black/30 p-2 rounded border border-emerald-500/20">
-                      <span className="text-emerald-400 block font-semibold mb-0.5">Genesis Chain Hash:</span>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-2 font-mono text-[11px] text-[#4F5A64]">
+                    <div className="bg-white p-2 rounded border border-[#B7E0D3]">
+                      <span className="text-[#1D6E56] block font-semibold mb-0.5">Genesis Chain Hash:</span>
                       <span className="break-all">{auditVerificationResult.genesis_hash}</span>
                     </div>
-                    <div className="bg-black/30 p-2 rounded border border-emerald-500/20">
-                      <span className="text-cyan-400 block font-semibold mb-0.5">Latest Block Hash:</span>
+                    <div className="bg-white p-2 rounded border border-[#B7E0D3]">
+                      <span className="text-[#3373A5] block font-semibold mb-0.5">Latest Block Hash:</span>
                       <span className="break-all">{auditVerificationResult.latest_hash}</span>
                     </div>
                   </div>
@@ -740,7 +740,7 @@ const Admin = () => {
               </div>
               <button 
                 onClick={() => setAuditVerificationResult(null)} 
-                className="text-slate-400 hover:text-slate-200 font-bold ml-4 text-base"
+                className="text-slate-400 hover:text-[#1F2A33] font-bold ml-4 text-base"
               >
                 &times;
               </button>
@@ -871,49 +871,49 @@ const Admin = () => {
                     </tr>
                   ) : (
                     auditLogs.map((log) => (
-                      <tr key={log.id} className="hover:bg-primary-500/10 transition-colors">
-                        <td className="px-4 py-3 font-bold text-cyan-400">
+                      <tr key={log.id} className="hover:bg-[#F2F7FA] transition-colors">
+                        <td className="px-4 py-3 font-bold text-[#3373A5]">
                           #{log.sequence_num || '-'}
                         </td>
                         <td className="px-4 py-3 text-slate-400 whitespace-nowrap">
                           {log.timestamp ? new Date(log.timestamp).toLocaleString() : '-'}
                         </td>
-                        <td className="px-4 py-3 font-semibold text-slate-200 truncate max-w-[140px]" title={log.user_email || 'SYSTEM'}>
+                        <td className="px-4 py-3 font-semibold text-[#1F2A33] truncate max-w-[140px]" title={log.user_email || 'SYSTEM'}>
                           {log.user_email || 'SYSTEM'}
                         </td>
                         <td className="px-4 py-3">
-                          <span className="font-bold text-slate-100 bg-slate-900/60 px-2 py-0.5 rounded border border-slate-700/50">
+                          <span className="font-bold text-[#1F2A33] bg-[#EEF3F6] px-2 py-0.5 rounded border border-[#DCE4EA]">
                             {log.action}
                           </span>
                         </td>
                         <td className="px-4 py-3">
                           <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold ${
                             log.outcome === 'SUCCESS'
-                              ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                              : 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
+                              ? 'bg-[#E3F3EE] text-[#1D6E56] border border-[#B7E0D3]'
+                              : 'bg-[#FCEAE9] text-[#B42318] border border-[#F4C4C0]'
                           }`}>
                             {log.outcome || 'SUCCESS'}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-slate-300 truncate max-w-[160px]">
+                        <td className="px-4 py-3 text-[#4F5A64] truncate max-w-[160px]">
                           <span className="text-slate-400">{log.resource_type}:</span>{' '}
-                          <span className="font-mono text-[11px] text-cyan-300">
+                          <span className="font-mono text-[11px] text-[#2E6480]">
                             {log.resource_id ? `${log.resource_id.substring(0, 8)}...` : '-'}
                           </span>
                         </td>
                         <td className="px-4 py-3">
                           {log.curr_hash ? (
                             <div className="flex items-center space-x-1.5">
-                              <span className="text-primary-300 text-[11px]" title={log.curr_hash}>
+                              <span className="text-[#3373A5] text-[11px]" title={log.curr_hash}>
                                 {`${log.curr_hash.substring(0, 8)}...${log.curr_hash.substring(58)}`}
                               </span>
                               <button
                                 onClick={() => handleCopyHash(log.curr_hash)}
-                                className="text-slate-400 hover:text-cyan-300 transition-colors p-0.5"
+                                className="text-slate-400 hover:text-[#2E6480] transition-colors p-0.5"
                                 title="Copy full SHA-256 hash"
                               >
                                 {copyFeedback === log.curr_hash ? (
-                                  <Check className="w-3 h-3 text-emerald-400" />
+                                  <Check className="w-3 h-3 text-[#1D6E56]" />
                                 ) : (
                                   <Copy className="w-3 h-3" />
                                 )}
@@ -926,7 +926,7 @@ const Admin = () => {
                         <td className="px-4 py-3 text-right">
                           <button
                             onClick={() => setSelectedAuditLog(log)}
-                            className="inline-flex items-center px-2 py-1 text-xs font-semibold text-primary-600 bg-primary-500/10 hover:bg-primary-500/20 border border-primary-500/30 rounded"
+                            className="inline-flex items-center px-2 py-1 text-xs font-semibold text-primary-600 bg-[#EAF2F6] hover:bg-[#DCEAF1] border border-[#BFD7E2] rounded"
                           >
                             <Eye className="w-3 h-3 mr-1" />
                             Inspect
@@ -977,19 +977,19 @@ const Admin = () => {
 
           {/* Audit Event Deep Inspection Modal */}
           {selectedAuditLog && (
-            <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-              <div className="bg-slate-900 border border-slate-700 rounded-xl shadow-2xl max-w-2xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto text-slate-200">
-                <div className="flex justify-between items-start border-b border-slate-800 pb-3">
+            <div className="fixed inset-0 z-50 bg-[#1F2A33]/40 backdrop-blur-sm flex items-center justify-center p-4">
+              <div className="bg-white border border-[#DCE4EA] rounded-2xl shadow-2xl max-w-2xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto text-[#1F2A33]">
+                <div className="flex justify-between items-start border-b border-[#DCE4EA] pb-3">
                   <div>
                     <div className="flex items-center space-x-2">
-                      <Hash className="w-4 h-4 text-cyan-400" />
-                      <h3 className="font-bold text-slate-100 text-base">
+                      <Hash className="w-4 h-4 text-[#3373A5]" />
+                      <h3 className="font-bold text-[#1F2A33] text-base">
                         Audit Record Sequence #{selectedAuditLog.sequence_num || '-'}
                       </h3>
                       <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                         selectedAuditLog.outcome === 'SUCCESS'
-                          ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                          : 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
+                          ? 'bg-[#E3F3EE] text-[#1D6E56] border border-[#B7E0D3]'
+                          : 'bg-[#FCEAE9] text-[#B42318] border border-[#F4C4C0]'
                       }`}>
                         {selectedAuditLog.outcome || 'SUCCESS'}
                       </span>
@@ -998,7 +998,7 @@ const Admin = () => {
                   </div>
                   <button
                     onClick={() => setSelectedAuditLog(null)}
-                    className="text-slate-400 hover:text-slate-200 text-xl font-bold"
+                    className="text-slate-400 hover:text-[#1F2A33] text-xl font-bold"
                   >
                     &times;
                   </button>
@@ -1006,31 +1006,31 @@ const Admin = () => {
 
                 <div className="space-y-4 text-xs font-mono">
                   {/* General Metadata */}
-                  <div className="grid grid-cols-2 gap-3 bg-slate-950/60 p-3 rounded-lg border border-slate-800">
+                  <div className="grid grid-cols-2 gap-3 bg-[#F4F7F9] p-3 rounded-lg border border-[#DCE4EA]">
                     <div>
                       <span className="text-slate-400 block font-sans text-[11px]">Action</span>
-                      <span className="font-bold text-cyan-300">{selectedAuditLog.action}</span>
+                      <span className="font-bold text-[#2E6480]">{selectedAuditLog.action}</span>
                     </div>
                     <div>
                       <span className="text-slate-400 block font-sans text-[11px]">Timestamp (UTC)</span>
-                      <span className="text-slate-200">{selectedAuditLog.timestamp}</span>
+                      <span className="text-[#1F2A33]">{selectedAuditLog.timestamp}</span>
                     </div>
                     <div>
                       <span className="text-slate-400 block font-sans text-[11px]">Actor Email</span>
-                      <span className="text-slate-200">{selectedAuditLog.user_email || 'SYSTEM'}</span>
+                      <span className="text-[#1F2A33]">{selectedAuditLog.user_email || 'SYSTEM'}</span>
                     </div>
                     <div>
                       <span className="text-slate-400 block font-sans text-[11px]">Target Resource</span>
-                      <span className="text-slate-200">
+                      <span className="text-[#1F2A33]">
                         {selectedAuditLog.resource_type} ({selectedAuditLog.resource_id || '-'})
                       </span>
                     </div>
                   </div>
 
                   {/* Cryptographic Hash Chaining Block */}
-                  <div className="bg-slate-950/80 p-3.5 rounded-lg border border-slate-800 space-y-3">
-                    <div className="flex items-center space-x-1.5 text-primary-400 font-bold font-sans">
-                      <Lock className="w-4 h-4 text-cyan-400" />
+                  <div className="bg-[#F4F7F9] p-3.5 rounded-lg border border-[#DCE4EA] space-y-3">
+                    <div className="flex items-center space-x-1.5 text-[#3373A5] font-bold font-sans">
+                      <Lock className="w-4 h-4 text-[#3373A5]" />
                       <span>Cryptographic SHA-256 Chaining State</span>
                     </div>
 
@@ -1039,12 +1039,12 @@ const Admin = () => {
                         <span>Previous Block Hash (prev_hash):</span>
                         <button
                           onClick={() => handleCopyHash(selectedAuditLog.prev_hash)}
-                          className="hover:text-cyan-300 transition-colors"
+                          className="hover:text-[#2E6480] transition-colors"
                         >
                           {copyFeedback === selectedAuditLog.prev_hash ? 'Copied' : 'Copy'}
                         </button>
                       </div>
-                      <div className="bg-black/50 p-2 rounded border border-slate-800 text-[11px] text-slate-300 break-all select-all">
+                      <div className="bg-white p-2 rounded border border-[#DCE4EA] text-[11px] text-[#4F5A64] break-all select-all">
                         {selectedAuditLog.prev_hash || '0'.repeat(64)}
                       </div>
                     </div>
@@ -1054,12 +1054,12 @@ const Admin = () => {
                         <span>Current Block Hash (curr_hash):</span>
                         <button
                           onClick={() => handleCopyHash(selectedAuditLog.curr_hash)}
-                          className="hover:text-cyan-300 transition-colors"
+                          className="hover:text-[#2E6480] transition-colors"
                         >
                           {copyFeedback === selectedAuditLog.curr_hash ? 'Copied' : 'Copy'}
                         </button>
                       </div>
-                      <div className="bg-black/50 p-2 rounded border border-cyan-500/30 text-[11px] text-cyan-300 break-all select-all">
+                      <div className="bg-white p-2 rounded border border-[#B8D2DF] text-[11px] text-[#2E6480] break-all select-all">
                         {selectedAuditLog.curr_hash || '-'}
                       </div>
                     </div>
@@ -1070,7 +1070,7 @@ const Admin = () => {
                     <span className="text-slate-400 block font-sans text-[11px] mb-1 font-semibold">
                       Full Event Payload (Deterministic Hash Input Data):
                     </span>
-                    <pre className="bg-black/60 p-3 rounded-lg border border-slate-800 text-[11px] text-emerald-300 overflow-x-auto max-h-48">
+                    <pre className="bg-[#F4F7F9] p-3 rounded-lg border border-[#DCE4EA] text-[11px] text-[#1D6E56] overflow-x-auto max-h-48">
                       {JSON.stringify(selectedAuditLog.details || {}, null, 2)}
                     </pre>
                   </div>
@@ -1079,7 +1079,7 @@ const Admin = () => {
                 <div className="pt-2 flex justify-end">
                   <button
                     onClick={() => setSelectedAuditLog(null)}
-                    className="px-4 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700"
+                    className="px-4 py-1.5 bg-[#EEF3F6] hover:bg-[#DCE7EE] text-[#1F2A33] text-xs font-semibold rounded-lg border border-[#DCE4EA]"
                   >
                     Close Inspection
                   </button>

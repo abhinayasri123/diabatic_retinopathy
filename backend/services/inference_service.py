@@ -13,8 +13,14 @@ import os
 import sys
 from pathlib import Path
 
-# Fix Matplotlib cache directory early to prevent font scanning hangs and permission errors on Windows
-_cache_dir = str(Path(__file__).resolve().parent.parent.parent / ".cache" / "matplotlib")
+# Serverless check
+IS_VERCEL = os.getenv("VERCEL") == "1" or os.getenv("VERCEL_ENV") is not None
+
+# Fix Matplotlib cache directory early to prevent font scanning hangs and permission errors
+if IS_VERCEL:
+    _cache_dir = "/tmp/.cache/matplotlib"
+else:
+    _cache_dir = str(Path(__file__).resolve().parent.parent.parent / ".cache" / "matplotlib")
 os.makedirs(_cache_dir, exist_ok=True)
 os.environ["MPLCONFIGDIR"] = _cache_dir
 os.environ["NO_ALBUMENTATIONS_UPDATE"] = "1"
@@ -74,7 +80,7 @@ class InferenceService:
 
         self._project_root = _project_root
         self._checkpoint_dir = _project_root / "checkpoints"
-        self._upload_dir = _project_root / "uploads"
+        self._upload_dir = Path("/tmp/uploads") if IS_VERCEL else (_project_root / "uploads")
         self._upload_dir.mkdir(parents=True, exist_ok=True)
 
         self._init_models()

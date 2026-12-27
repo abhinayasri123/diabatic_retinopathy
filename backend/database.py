@@ -11,8 +11,16 @@ from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, Asyn
 from sqlalchemy.orm import declarative_base
 from sqlalchemy.pool import NullPool
 
+# Serverless environment check (Vercel has a read-only root filesystem; only /tmp is writable)
+IS_VERCEL = os.getenv("VERCEL") == "1" or os.getenv("VERCEL_ENV") is not None
+
 # Database URL from environment or default SQLite
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite+aiosqlite:///./dr_screening.db")
+default_db = "sqlite+aiosqlite:////tmp/dr_screening.db" if IS_VERCEL else "sqlite+aiosqlite:///./dr_screening.db"
+DATABASE_URL = os.getenv("DATABASE_URL", default_db)
+
+# If running on Vercel with relative SQLite path, reroute to /tmp
+if IS_VERCEL and ("sqlite" in DATABASE_URL) and ("///./" in DATABASE_URL):
+    DATABASE_URL = DATABASE_URL.replace("///./", "////tmp/")
 
 # In production (e.g., Render, Railway, Supabase), PostgreSQL URLs start with postgres:// or postgresql://
 # SQLAlchemy async requires postgresql+asyncpg://

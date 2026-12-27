@@ -4,32 +4,36 @@
 
 @layer base {
   :root {
-    --bg-main: #070707;
-    --bg-sidebar: #0B0B0B;
-    --card-surface: #121212;
-    --card-secondary: #191919;
-    --elevated-surface: #191919;
-    --input-bg: #0F0F0F;
-    --border-color: #292929;
-    --text-primary: #F5F0E6;
-    --text-body: #D0CCC3;
-    --text-muted: #85817A;
-    --btn-primary: #E8E1D5;
-    --btn-primary-text: #111111;
-    --accent-sage: #81958D;
+    --bg-main: #F4F7F9;
+    --bg-sidebar: #FFFFFF;
+    --card-surface: #FFFFFF;
+    --card-secondary: #EEF3F6;
+    --elevated-surface: #F8FAFC;
+    --input-bg: #FFFFFF;
+    --border-color: #DCE4EA;
+    --border-strong: #C5D1DA;
+    --text-primary: #1F2A33;
+    --text-body: #4F5A64;
+    --text-muted: #75828E;
+    --btn-primary: #3373A5;
+    --btn-primary-hover: #265D88;
+    --btn-primary-text: #FFFFFF;
+    --brand-teal: #6FA3B6;
+    --brand-teal-dark: #538BA0;
+    --accent-sage: #538BA0;
   }
 
   body {
-    background-color: #070707;
-    color: #D0CCC3;
+    background-color: #F4F7F9;
+    color: #4F5A64;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
 
-  /* Bold Cream-White Headings — Midnight Ivory */
+  /* Clean Slate-Charcoal Headings */
   h1, h2, h3, h4, h5, h6 {
-    color: #F5F0E6 !important;
+    color: #1F2A33;
     font-family: 'Manrope', 'Inter', sans-serif !important;
     font-weight: 700 !important;
     letter-spacing: -0.015em;
@@ -38,116 +42,99 @@
     overflow-wrap: break-word;
   }
 
-  /* Custom subtle dark scrollbars */
+  /* Clean clinical scrollbars */
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: #070707;
+    background: #EDF2F5;
   }
   ::-webkit-scrollbar-thumb {
-    background: #292929;
+    background: #B8C8D2;
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #81958D;
+    background: #6FA3B6;
   }
 }
 
 @layer components {
   /* ========================================================
-     MIDNIGHT IVORY CARDS & PANELS (#121212, #191919)
-     95% opaque charcoal cards, light backdrop blur, thin border (#292929)
-     Minimal shadows, NO neon or colourful gradients
+     CLINICAL OPHTHALMIC CARDS & PANELS (Crisp White + Soft Silver)
+     Inspired by Huvitz Clinical Teal / Steel Blue / Pure White
      ======================================================== */
   .glass-card,
   .dark-glass-panel {
-    background: rgba(18, 18, 18, 0.95) !important;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid #292929 !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
-    border-radius: 10px;
-    color: #F5F0E6;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    background: #FFFFFF !important;
+    border: 1px solid #DCE4EA !important;
+    box-shadow: 0 2px 10px rgba(31, 42, 51, 0.045) !important;
+    border-radius: 12px;
+    color: #1F2A33;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
 
   .glass-card:hover,
   .dark-glass-panel:hover {
-    background: rgba(25, 25, 25, 0.98) !important;
-    border-color: rgba(129, 149, 141, 0.40) !important;
+    border-color: #B4CCD7 !important;
+    box-shadow: 0 6px 18px rgba(51, 115, 165, 0.08) !important;
   }
 
   .glass-card-header,
   .glass-card-footer {
-    background: rgba(15, 15, 15, 0.95) !important;
-    border-color: #292929 !important;
+    background: #F4F7F9 !important;
+    border-color: #DCE4EA !important;
   }
 
-  /* Matte-Black Midnight Sidebar (#0B0B0B) */
+  /* Crisp Clinical White Sidebar */
   .glass-sidebar {
-    background: rgba(11, 11, 11, 0.96) !important;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-right: 1px solid #292929 !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+    border-right: 1px solid #DCE4EA !important;
+    box-shadow: 2px 0 12px rgba(31, 42, 51, 0.03);
   }
 
   /* Modals and Overlays */
   .fixed.inset-0 > div,
   .modal-surface {
-    background-color: rgba(18, 18, 18, 0.98) !important;
-    backdrop-filter: blur(14px) !important;
-    -webkit-backdrop-filter: blur(14px) !important;
-    border: 1px solid #292929 !important;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8) !important;
-    color: #F5F0E6;
+    background-color: #FFFFFF !important;
+    border: 1px solid #DCE4EA !important;
+    box-shadow: 0 20px 50px rgba(31, 42, 51, 0.16) !important;
+    color: #1F2A33;
+    border-radius: 16px;
   }
 
-  /* ========================================================
-     MAP STANDARD LIGHT / TAILWIND BACKGROUNDS TO CHARCOAL
-     ======================================================== */
+  /* Subtle clinical surface mappings */
   .bg-white {
-    background-color: rgba(18, 18, 18, 0.95) !important;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-color: #292929 !important;
-    color: #F5F0E6;
+    background-color: #FFFFFF !important;
+    border-color: #DCE4EA;
+    color: #1F2A33;
   }
 
   .bg-slate-50,
   .bg-sky-50,
   .bg-blue-50,
   .bg-gray-50 {
-    background-color: rgba(15, 15, 15, 0.90) !important;
-    border-color: #292929 !important;
+    background-color: #F4F7F9 !important;
+    border-color: #DCE4EA !important;
   }
 
   .bg-slate-100,
   .bg-sky-100,
   .bg-blue-100,
   .bg-gray-100 {
-    background-color: rgba(25, 25, 25, 0.90) !important;
-    border-color: #292929 !important;
+    background-color: #EBF1F5 !important;
+    border-color: #DCE4EA !important;
   }
 
   .bg-slate-200,
   .bg-sky-200,
   .bg-blue-200,
   .bg-gray-200 {
-    background-color: rgba(28, 28, 28, 0.90) !important;
-    border-color: #292929 !important;
+    background-color: #DCE6EC !important;
+    border-color: #C7D4DC !important;
   }
 
-  .bg-slate-300,
-  .bg-sky-300,
-  .bg-blue-300,
-  .bg-gray-300 {
-    background-color: rgba(35, 35, 35, 0.95) !important;
-    border-color: #292929 !important;
-  }
-
-  /* Hover states for card rows */
+  /* Hover states */
   .hover\:bg-slate-50:hover,
   .hover\:bg-sky-50:hover,
   .hover\:bg-blue-50:hover,
@@ -156,25 +143,19 @@
   .hover\:bg-sky-100:hover,
   .hover\:bg-blue-100:hover,
   .hover\:bg-gray-100:hover {
-    background-color: rgba(28, 28, 28, 0.75) !important;
+    background-color: #EAF2F6 !important;
   }
 
-  /* Thin borders across utility classes */
+  /* Clean Borders */
   .border-slate-200,
   .border-slate-100,
   .border-slate-300,
   .border-sky-200,
   .border-gray-200 {
-    border-color: #292929 !important;
+    border-color: #DCE4EA !important;
   }
 
-  /* ========================================================
-     MIDNIGHT IVORY TYPOGRAPHY
-     Main text: #F5F0E6
-     Body text: #D0CCC3
-     Muted text: #85817A
-     Subtle accent: #81958D
-     ======================================================== */
+  /* Typography */
   .text-slate-900,
   .text-slate-800,
   .text-gray-900,
@@ -184,9 +165,8 @@
   .text-blue-900,
   .text-blue-800,
   .text-primary-900,
-  .text-primary-800,
-  .text-white {
-    color: #F5F0E6 !important;
+  .text-primary-800 {
+    color: #1F2A33 !important;
   }
 
   .text-slate-700,
@@ -197,7 +177,7 @@
   .text-gray-600,
   .text-sky-600,
   .text-blue-600 {
-    color: #D0CCC3 !important;
+    color: #4F5A64 !important;
   }
 
   .text-slate-500,
@@ -206,74 +186,67 @@
   .text-gray-400,
   .text-sky-500,
   .text-sky-400 {
-    color: #85817A !important;
+    color: #75828E !important;
   }
 
-  /* Subtle sage accent text */
+  /* Steel-blue / Teal accent text */
   .text-primary-600 {
-    color: #81958D !important;
+    color: #3373A5 !important;
   }
   .text-primary-600:hover,
   .hover\:text-primary-700:hover {
-    color: #A4B9B0 !important;
+    color: #265D88 !important;
   }
 
   /* ========================================================
-     BUTTONS & ACTIONS — MIDNIGHT IVORY
-     Primary button: #E8E1D5
-     Button text: #111111
-     Hover: #F5F0E6
-     NO neon, no colourful gradients
+     PRIMARY & SECONDARY BUTTONS (#3373A5 Medical Cobalt-Steel Blue)
      ======================================================== */
   .bg-primary-600,
   .bg-blue-600 {
-    background: #E8E1D5 !important;
-    color: #111111 !important;
+    background: #3373A5 !important;
+    color: #FFFFFF !important;
     font-weight: 600 !important;
-    border: 1px solid #E8E1D5 !important;
-    box-shadow: none !important;
-    transition: all 0.15s ease;
+    border: 1px solid #3373A5 !important;
+    box-shadow: 0 2px 6px rgba(51, 115, 165, 0.22) !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
 
   .bg-primary-600:hover,
   .bg-blue-600:hover,
   .hover\:bg-primary-700:hover,
   .hover\:bg-blue-700:hover {
-    background: #F5F0E6 !important;
-    color: #000000 !important;
-    border-color: #F5F0E6 !important;
-    transform: none !important;
+    background: #265D88 !important;
+    color: #FFFFFF !important;
+    border-color: #265D88 !important;
   }
 
   .bg-primary-600:focus-visible,
-  .bg-blue-600:focus-visible,
-  .hover\:bg-primary-700:focus-visible,
-  .hover\:bg-blue-700:focus-visible {
-    outline: 2px solid #81958D !important;
+  .bg-blue-600:focus-visible {
+    outline: 2px solid #6FA3B6 !important;
     outline-offset: 2px;
   }
 
   .bg-primary-50 {
-    background-color: rgba(129, 149, 141, 0.12) !important;
-    color: #F5F0E6 !important;
-    border-color: rgba(129, 149, 141, 0.25) !important;
+    background-color: #EAF2F6 !important;
+    color: #2E6480 !important;
+    border-color: #C4DAE5 !important;
   }
 
-  /* Secondary & outline buttons */
+  /* Outline / Secondary buttons */
   .bg-white.border,
   .bg-white.border-slate-300 {
-    background: #191919 !important;
-    color: #F5F0E6 !important;
-    border: 1px solid #292929 !important;
+    background: #FFFFFF !important;
+    color: #1F2A33 !important;
+    border: 1px solid #C9D5DE !important;
   }
   .bg-white.border:hover,
   .bg-white.border-slate-300:hover {
-    background: #222222 !important;
-    border-color: #81958D !important;
+    background: #F1F6F9 !important;
+    border-color: #6FA3B6 !important;
   }
 
   /* ========================================================
-     FORM CONTROLS, INPUTS & DROPDOWNS (#0F0F0F, #292929)
+     FORM CONTROLS, INPUTS & DROPDOWNS
      ======================================================== */
   input[type="text"],
   input[type="email"],
@@ -282,11 +255,18 @@
   input[type="date"],
   select,
   textarea {
-    background-color: #0F0F0F !important;
-    border: 1px solid #292929 !important;
-    color: #F5F0E6 !important;
-    border-radius: 6px;
+    background-color: #FFFFFF !important;
+    border: 1px solid #C9D5DE !important;
+    color: #1F2A33 !important;
+    border-radius: 8px;
     font-size: 0.875rem;
+  }
+
+  input[type="text"]::placeholder,
+  input[type="email"]::placeholder,
+  input[type="password"]::placeholder,
+  textarea::placeholder {
+    color: #8E9AA4 !important;
   }
 
   input[type="text"]:focus,
@@ -296,18 +276,18 @@
   input[type="date"]:focus,
   select:focus,
   textarea:focus {
-    border-color: #81958D !important;
-    box-shadow: 0 0 0 1px #81958D !important;
+    border-color: #3373A5 !important;
+    box-shadow: 0 0 0 3px rgba(111, 163, 182, 0.25) !important;
     outline: none !important;
   }
 
   select option {
-    background-color: #121212 !important;
-    color: #F5F0E6 !important;
+    background-color: #FFFFFF !important;
+    color: #1F2A33 !important;
   }
 
   /* ========================================================
-     MIDNIGHT TABLES & DATA ROWS
+     CLINICAL TABLES & DATA ROWS
      ======================================================== */
   table {
     border-collapse: collapse;
@@ -315,18 +295,18 @@
   }
 
   table thead tr {
-    background-color: rgba(15, 15, 15, 0.95) !important;
-    color: #85817A !important;
-    border-bottom: 1px solid #292929 !important;
+    background-color: #F2F6F9 !important;
+    color: #566775 !important;
+    border-bottom: 1px solid #DCE4EA !important;
   }
 
   table tbody tr {
-    border-bottom: 1px solid rgba(41, 41, 41, 0.8) !important;
+    border-bottom: 1px solid #E7EEF2 !important;
     transition: background-color 0.12s ease;
   }
 
   table tbody tr:hover {
-    background-color: rgba(25, 25, 25, 0.60) !important;
+    background-color: #F4F9FB !important;
   }
 
   table td, table th {
@@ -335,52 +315,51 @@
   }
 
   /* ========================================================
-     RESTRAINED SEVERITY & STATUS INDICATORS
-     Sophisticated clinical tones, no fluorescent neon
+     CLINICAL SEVERITY & STATUS BADGES (Crisp light tinted pills)
      ======================================================== */
   .bg-emerald-100 {
-    background-color: rgba(129, 149, 141, 0.15) !important;
-    color: #A8C4B8 !important;
-    border: 1px solid rgba(129, 149, 141, 0.35) !important;
+    background-color: #E3F3EE !important;
+    color: #1D6E56 !important;
+    border: 1px solid #B7E0D3 !important;
   }
   .text-emerald-800 {
-    color: #A8C4B8 !important;
+    color: #1D6E56 !important;
   }
 
   .bg-amber-100 {
-    background-color: rgba(217, 119, 6, 0.15) !important;
-    color: #FBBF24 !important;
-    border: 1px solid rgba(217, 119, 6, 0.35) !important;
+    background-color: #FEF4DF !important;
+    color: #9A5B06 !important;
+    border: 1px solid #F6D89B !important;
   }
   .text-amber-800 {
-    color: #FBBF24 !important;
+    color: #9A5B06 !important;
   }
 
   .bg-rose-100, .bg-red-100 {
-    background-color: rgba(220, 38, 38, 0.15) !important;
-    color: #F87171 !important;
-    border: 1px solid rgba(220, 38, 38, 0.35) !important;
+    background-color: #FCEAE9 !important;
+    color: #B42318 !important;
+    border: 1px solid #F4C4C0 !important;
   }
   .text-rose-800, .text-red-800 {
-    color: #F87171 !important;
+    color: #B42318 !important;
   }
 
   .bg-yellow-100 {
-    background-color: rgba(234, 179, 8, 0.15) !important;
-    color: #FACC15 !important;
-    border: 1px solid rgba(234, 179, 8, 0.35) !important;
+    background-color: #FEF9E0 !important;
+    color: #8A6500 !important;
+    border: 1px solid #F5E293 !important;
   }
   .text-yellow-800 {
-    color: #FACC15 !important;
+    color: #8A6500 !important;
   }
 
   .bg-purple-100 {
-    background-color: rgba(129, 149, 141, 0.15) !important;
-    color: #D0CCC3 !important;
-    border: 1px solid #292929 !important;
+    background-color: #EBF2F6 !important;
+    color: #366980 !important;
+    border: 1px solid #C8DBE5 !important;
   }
   .text-purple-800 {
-    color: #D0CCC3 !important;
+    color: #366980 !important;
   }
 
   /* ========================================================
@@ -390,6 +369,16 @@
     background-color: #000000 !important;
   }
   .bg-slate-900 {
-    background-color: #070707 !important;
+    background-color: #1F2A33 !important;
+  }
+
+  /* Keep explicit white text on teal/blue header bars & primary buttons */
+  header .text-white,
+  .bg-\[\#3373A5\] .text-white,
+  .bg-\[\#538BA0\] .text-white,
+  .bg-\[\#6FA3B6\] .text-white,
+  .bg-primary-600 .text-white,
+  .bg-blue-600 .text-white {
+    color: #FFFFFF !important;
   }
 }

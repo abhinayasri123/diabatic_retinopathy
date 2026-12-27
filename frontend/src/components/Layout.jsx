@@ -3,7 +3,7 @@ import { useAuth } from '../context/AuthContext'
 import { 
   LayoutDashboard, FileImage, Users, CheckSquare, LineChart, 
   Network, LogOut, Eye, FileText, ShieldCheck, User,
-  Cpu, Plus, Activity
+  Cpu, Plus
 } from 'lucide-react'
 
 const Layout = () => {
@@ -23,29 +23,35 @@ const Layout = () => {
   ]
 
   return (
-    <div className="min-h-screen bg-transparent flex flex-col relative overflow-hidden font-sans antialiased text-[#D0CCC3]">
+    <div className="min-h-screen bg-transparent flex flex-col relative overflow-hidden font-sans antialiased text-[#4F5A64]">
       <div className="relative z-10 flex flex-col flex-1">
+        {/* ── Top Clinical Announcement Strip (Huvitz Steel-Teal #538BA0) ── */}
+        <div className="h-7 px-6 bg-[#538BA0] text-white text-[11px] font-medium flex items-center justify-between tracking-wide">
+          <span>Ophthalmology Clinical Decision Support &bull; Privacy-Preserving DR Screening Network</span>
+          <span className="hidden sm:inline opacity-90">EfficientNet-B3 Model Active</span>
+        </div>
+
         <div className="flex flex-1">
-          {/* ── Elegant Midnight Sidebar (#0B0B0B, Border #292929) ── */}
-          <aside className="w-64 glass-sidebar flex flex-col border-r border-[#292929] bg-[#0B0B0B]/96 backdrop-blur-md">
-            {/* Brand Header */}
-            <div className="p-5 border-b border-[#292929] bg-[#070707]/60">
+          {/* ── Clean Clinical White Sidebar (#FFFFFF, Border #DCE4EA) ── */}
+          <aside className="w-64 glass-sidebar flex flex-col border-r border-[#DCE4EA] bg-white">
+            {/* Brand Header matching muted teal band */}
+            <div className="h-16 px-5 border-b border-[#DCE4EA] bg-[#6FA3B6] flex items-center">
               <div className="flex items-center space-x-3">
-                <div className="w-9 h-9 rounded-lg bg-[#121212] border border-[#292929] flex items-center justify-center text-[#81958D] flex-shrink-0">
-                  <Cpu className="w-5 h-5 text-[#81958D]" />
+                <div className="w-9 h-9 rounded-lg bg-white/95 border border-white/60 flex items-center justify-center text-[#3373A5] flex-shrink-0 shadow-sm">
+                  <Cpu className="w-5 h-5 text-[#3373A5]" />
                 </div>
                 <div>
-                  <div className="flex items-center space-x-1.5">
-                    <span className="text-base font-bold text-[#F5F0E6] tracking-tight">Clinex</span>
-                    <span className="text-base font-bold text-[#81958D] tracking-tight">AI</span>
+                  <div className="flex items-center space-x-1">
+                    <span className="text-base font-extrabold text-white tracking-tight">Clinex</span>
+                    <span className="text-base font-extrabold text-[#EAF5F9] tracking-tight">AI</span>
                   </div>
-                  <p className="text-[10px] font-medium text-[#85817A] tracking-wider uppercase">DR Decision Support</p>
+                  <p className="text-[10px] font-medium text-white/90 tracking-wider uppercase">DR Decision Support</p>
                 </div>
               </div>
             </div>
             
             {/* Navigation Links */}
-            <nav className="flex-1 p-3.5 space-y-1 overflow-y-auto">
+            <nav className="flex-1 p-3.5 space-y-1 overflow-y-auto bg-white">
               {navItems.map((item) => {
                 const Icon = item.icon
                 const isActive = location.pathname.startsWith(item.path)
@@ -55,11 +61,11 @@ const Layout = () => {
                     to={item.path}
                     className={`flex items-center px-3.5 py-2.5 text-xs font-medium rounded-lg transition-colors ${
                       isActive 
-                        ? 'bg-[#121212] text-[#F5F0E6] border border-[#81958D]/40 font-semibold' 
-                        : 'text-[#D0CCC3] hover:bg-[#191919] hover:text-[#F5F0E6]'
+                        ? 'bg-[#E9F2F6] text-[#1F2A33] border border-[#BFD7E2] font-semibold' 
+                        : 'text-[#4F5A64] hover:bg-[#F3F7FA] hover:text-[#1F2A33] border border-transparent'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 mr-3 flex-shrink-0 ${isActive ? 'text-[#81958D]' : 'text-[#85817A]'}`} />
+                    <Icon className={`w-4 h-4 mr-3 flex-shrink-0 ${isActive ? 'text-[#3373A5]' : 'text-[#6FA3B6]'}`} />
                     <span>{item.name}</span>
                   </Link>
                 )
@@ -67,19 +73,19 @@ const Layout = () => {
             </nav>
             
             {/* Authenticated Clinician User Card */}
-            <div className="p-3.5 border-t border-[#292929] bg-[#070707]/70">
-              <div className="flex items-center space-x-2.5 mb-2.5 px-3 py-2 bg-[#121212] rounded-lg border border-[#292929]">
-                <div className="w-7 h-7 rounded-full bg-[#191919] border border-[#292929] flex items-center justify-center text-[#81958D] flex-shrink-0">
-                  <User className="w-3.5 h-3.5 text-[#81958D]" />
+            <div className="p-3.5 border-t border-[#DCE4EA] bg-[#F7FAFC]">
+              <div className="flex items-center space-x-2.5 mb-2.5 px-3 py-2 bg-white rounded-lg border border-[#DCE4EA]">
+                <div className="w-7 h-7 rounded-full bg-[#EAF2F6] border border-[#C6DCE6] flex items-center justify-center text-[#3373A5] flex-shrink-0">
+                  <User className="w-3.5 h-3.5 text-[#3373A5]" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-[#F5F0E6] truncate">{user?.email || 'clinician@hospital.org'}</p>
-                  <p className="text-[10px] font-medium text-[#81958D] uppercase tracking-wider">{user?.role || 'Clinician'}</p>
+                  <p className="text-xs font-semibold text-[#1F2A33] truncate">{user?.email || 'clinician@hospital.org'}</p>
+                  <p className="text-[10px] font-medium text-[#538BA0] uppercase tracking-wider">{user?.role || 'Clinician'}</p>
                 </div>
               </div>
               <button
                 onClick={logout}
-                className="flex items-center justify-center w-full px-3 py-2 text-xs font-medium text-[#F87171] bg-[#191919] hover:bg-[#222222] border border-[#292929] rounded-lg transition-colors"
+                className="flex items-center justify-center w-full px-3 py-2 text-xs font-medium text-[#B42318] bg-white hover:bg-[#FCEAE9] border border-[#DCE4EA] hover:border-[#F2C3BE] rounded-lg transition-colors"
               >
                 <LogOut className="w-3.5 h-3.5 mr-2" />
                 Sign Out
@@ -87,31 +93,31 @@ const Layout = () => {
             </div>
           </aside>
 
-          {/* ── Main View Area With Professional Top Navigation ── */}
+          {/* ── Main View Area With Clinical Teal Top Navigation ── */}
           <div className="flex-1 flex flex-col min-w-0">
-            {/* Professional Top Navigation Bar */}
-            <header className="h-16 px-6 border-b border-[#292929] bg-[#0B0B0B]/80 backdrop-blur-md flex items-center justify-between sticky top-0 z-20">
+            {/* Top Navigation Bar (#6FA3B6 Huvitz Brand Teal) */}
+            <header className="h-16 px-6 border-b border-[#5D94A8] bg-[#6FA3B6] flex items-center justify-between sticky top-0 z-20 shadow-sm">
               <div className="flex items-center space-x-3">
-                <span className="text-xs font-semibold text-[#F5F0E6]">Ophthalmology Clinical Suite</span>
-                <span className="text-[#292929]">&bull;</span>
-                <span className="text-xs text-[#85817A] hidden sm:inline">Hospital AI Node</span>
+                <span className="text-sm font-bold text-white tracking-tight">Ophthalmology Clinical Suite</span>
+                <span className="text-white/50">&bull;</span>
+                <span className="text-xs text-white/90 hidden sm:inline">Hospital AI Node</span>
               </div>
 
-              <div className="flex items-center space-x-4">
-                {/* Status Indicator */}
-                <div className="hidden md:flex items-center space-x-2 px-2.5 py-1 bg-[#121212] rounded-md border border-[#292929] text-[11px]">
-                  <span className="w-2 h-2 rounded-full bg-[#81958D] animate-pulse"></span>
-                  <span className="text-[#D0CCC3] font-medium">EfficientNet-B3</span>
-                  <span className="text-[#85817A]">|</span>
-                  <span className="text-[#81958D]">Active</span>
+              <div className="flex items-center space-x-3">
+                {/* Status Pill */}
+                <div className="hidden md:flex items-center space-x-2 px-3 py-1 bg-white/95 rounded-full border border-white/80 text-[11px] shadow-sm">
+                  <span className="w-2 h-2 rounded-full bg-[#3373A5] animate-pulse"></span>
+                  <span className="text-[#1F2A33] font-semibold">EfficientNet-B3</span>
+                  <span className="text-[#B8C8D2]">|</span>
+                  <span className="text-[#538BA0] font-medium">Active</span>
                 </div>
 
-                {/* Quick Action Button */}
+                {/* Primary Action Button (#3373A5 Cobalt-Steel Blue like "Accept all") */}
                 <Link
                   to="/screening/new"
-                  className="inline-flex items-center px-3.5 py-1.5 bg-[#E8E1D5] hover:bg-[#F5F0E6] text-[#111111] text-xs font-semibold rounded-lg transition-colors"
+                  className="inline-flex items-center px-4 py-1.5 bg-[#3373A5] hover:bg-[#265D88] text-white text-xs font-semibold rounded-full shadow-sm transition-colors border border-[#2B6491]"
                 >
-                  <Plus className="w-3.5 h-3.5 mr-1 text-[#111111]" />
+                  <Plus className="w-3.5 h-3.5 mr-1 text-white" />
                   New Screening
                 </Link>
               </div>
@@ -122,7 +128,7 @@ const Layout = () => {
               <div className="max-w-7xl mx-auto w-full">
                 <Outlet />
               </div>
-              <footer className="mt-10 py-3 px-4 bg-[#121212]/95 backdrop-blur-md rounded-lg text-center text-xs text-[#85817A] font-normal max-w-4xl mx-auto w-full border border-[#292929]">
+              <footer className="mt-10 py-3 px-4 bg-white rounded-xl text-center text-xs text-[#75828E] font-normal max-w-4xl mx-auto w-full border border-[#DCE4EA] shadow-sm">
                 This tool provides AI-assisted screening support and is not a substitute for professional medical diagnosis. Final clinical decisions must be made by qualified healthcare professionals.
               </footer>
             </main>

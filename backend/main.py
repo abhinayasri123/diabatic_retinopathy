@@ -1,11 +1,18 @@
 import os
 import sys
+from pathlib import Path
 
+# Add project root to sys.path
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
+# Serverless environment detection (Vercel has read-only root; only /tmp is writable)
+IS_VERCEL = os.getenv("VERCEL") == "1" or os.getenv("VERCEL_ENV") is not None
 
 # Prevent network timeouts and matplotlib font scanning hangs
 os.environ["NO_ALBUMENTATIONS_UPDATE"] = "1"
-_cache_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".cache", "matplotlib"))
+_cache_dir = "/tmp/.cache/matplotlib" if IS_VERCEL else os.path.abspath(PROJECT_ROOT / ".cache" / "matplotlib")
 os.makedirs(_cache_dir, exist_ok=True)
 os.environ["MPLCONFIGDIR"] = _cache_dir
 
@@ -31,9 +38,13 @@ from .routers import auth, patients, predictions, reviews, federated, metrics, s
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Ensure uploads and reports directories exist
-    upload_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "uploads"))
-    reports_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "reports"))
+    # Ensure uploads and reports directories exist (use /tmp on Vercel)
+    if IS_VERCEL:
+        upload_dir = "/tmp/uploads"
+        reports_dir = "/tmp/reports"
+    else:
+        upload_dir = os.path.abspath(PROJECT_ROOT / "uploads")
+        reports_dir = os.path.abspath(PROJECT_ROOT / "reports")
     os.makedirs(upload_dir, exist_ok=True)
     os.makedirs(reports_dir, exist_ok=True)
 
@@ -79,7 +90,7 @@ app.include_router(metrics.router, prefix="/api/v1/metrics")
 app.include_router(models_admin.router, prefix="/api/v1")
 
 # Mount static uploads
-upload_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "uploads"))
+upload_dir = "/tmp/uploads" if IS_VERCEL else os.path.abspath(PROJECT_ROOT / "uploads")
 os.makedirs(upload_dir, exist_ok=True)
 app.mount("/api/v1/uploads", StaticFiles(directory=upload_dir), name="uploads")
 

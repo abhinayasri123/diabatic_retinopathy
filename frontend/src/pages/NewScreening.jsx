@@ -216,14 +216,14 @@ const NewScreening = () => {
             <div key={i} className="flex items-center">
               <span className={`text-xs px-3 py-1 rounded-full font-medium ${
                 step === i + 1 
-                  ? 'bg-[#E8E1D5] text-[#111111] font-semibold' 
+                  ? 'bg-[#3373A5] text-white font-semibold' 
                   : step > i + 1 
-                  ? 'bg-[#81958D]/20 text-[#A8C4B8] border border-[#81958D]/30' 
-                  : 'bg-[#191919] text-[#85817A] border border-[#292929]'
+                  ? 'bg-[#E2EFF4] text-[#1D6E56] border border-[#6FA3B6]/50' 
+                  : 'bg-[#EEF3F6] text-[#75828E] border border-[#DCE4EA]'
               }`}>
                 {i + 1}. {name}
               </span>
-              {i < (mode === 'multimodal' ? 4 : 3) && <span className="mx-1 text-[#85817A]">&rarr;</span>}
+              {i < (mode === 'multimodal' ? 4 : 3) && <span className="mx-1 text-[#75828E]">&rarr;</span>}
             </div>
           ))}
       </div>
@@ -348,20 +348,20 @@ const NewScreening = () => {
 
             {/* Stage A Invalid Non-Retinal Rejection Alert */}
             {invalidImageError && (
-              <div className="p-5 rounded-xl bg-[#191919] border border-rose-500/40 text-left animate-in fade-in duration-200">
+              <div className="p-5 rounded-xl bg-[#EEF3F6] border border-rose-500/40 text-left animate-in fade-in duration-200">
                 <div className="flex items-start space-x-3.5">
-                  <AlertCircle className="w-5 h-5 text-[#F87171] flex-shrink-0 mt-0.5" />
+                  <AlertCircle className="w-5 h-5 text-[#B42318] flex-shrink-0 mt-0.5" />
                   <div className="space-y-1.5">
-                    <h4 className="text-sm font-bold text-[#F87171] tracking-wider uppercase">
+                    <h4 className="text-sm font-bold text-[#B42318] tracking-wider uppercase">
                       Invalid Image Type
                     </h4>
-                    <p className="text-sm font-semibold text-[#F5F0E6]">
+                    <p className="text-sm font-semibold text-[#1F2A33]">
                       This image does not appear to be a suitable retinal fundus photograph.
                     </p>
-                    <p className="text-xs text-[#D0CCC3]">
+                    <p className="text-xs text-[#4F5A64]">
                       Please upload a clear retinal fundus image.
                     </p>
-                    <div className="pt-2 border-t border-[#292929] text-xs font-semibold text-[#F87171]">
+                    <div className="pt-2 border-t border-[#DCE4EA] text-xs font-semibold text-[#B42318]">
                       No diabetic retinopathy prediction has been generated.
                     </div>
                   </div>
@@ -372,20 +372,20 @@ const NewScreening = () => {
             <div 
               {...getRootProps()} 
               className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition ${
-                invalidImageError ? 'border-rose-500/50 bg-rose-950/20' : isDragActive ? 'border-[#81958D] bg-[#191919]' : 'border-[#292929] bg-[#0F0F0F] hover:border-[#81958D]/40'
+                invalidImageError ? 'border-[#E6A29C] bg-[#FCEAE9]' : isDragActive ? 'border-[#538BA0] bg-[#EEF3F6]' : 'border-[#DCE4EA] bg-[#F4F7F9] hover:border-[#6FA3B6]/60'
               }`}
             >
               <input {...getInputProps()} />
               {preview ? (
                 <div className="flex flex-col items-center">
-                  <img src={preview} alt="Fundus preview" className="max-h-56 rounded-lg border border-[#292929] mb-3 object-contain bg-black" />
-                  <p className="text-xs text-[#85817A] font-medium">{image?.name} (Click or drag to change image)</p>
+                  <img src={preview} alt="Fundus preview" className="max-h-56 rounded-lg border border-[#DCE4EA] mb-3 object-contain bg-black" />
+                  <p className="text-xs text-[#75828E] font-medium">{image?.name} (Click or drag to change image)</p>
                 </div>
               ) : (
                 <div className="flex flex-col items-center">
-                  <UploadCloud className="w-12 h-12 text-[#85817A] mb-3" />
-                  <p className="text-sm font-medium text-[#F5F0E6]">Drag & drop retinal fundus image here, or click to browse</p>
-                  <p className="text-xs text-[#85817A] mt-1">Supports PNG, JPG, JPEG (APTOS / IDRiD format)</p>
+                  <UploadCloud className="w-12 h-12 text-[#75828E] mb-3" />
+                  <p className="text-sm font-medium text-[#1F2A33]">Drag & drop retinal fundus image here, or click to browse</p>
+                  <p className="text-xs text-[#75828E] mt-1">Supports PNG, JPG, JPEG (APTOS / IDRiD format)</p>
                 </div>
               )}
             </div>
@@ -449,12 +449,12 @@ const NewScreening = () => {
       {/* Inline New Patient Modal */}
       {/* New Patient Inline Modal */}
       {showNewPatientModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="glass-card border border-slate-700/60 p-6 max-w-md w-full space-y-4 shadow-2xl">
+        <div className="fixed inset-0 bg-[#1F2A33]/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="glass-card border border-[#C9D5DE]/60 p-6 max-w-md w-full space-y-4 shadow-2xl">
             <h3 className="text-lg font-bold text-white">Add New Patient</h3>
             <form onSubmit={handleCreatePatientInline} className="space-y-3 text-sm">
               <div>
-                <label className="block font-medium text-slate-300 mb-1">Patient ID / Code *</label>
+                <label className="block font-medium text-[#4F5A64] mb-1">Patient ID / Code *</label>
                 <input
                   type="text"
                   required
@@ -465,7 +465,7 @@ const NewScreening = () => {
                 />
               </div>
               <div>
-                <label className="block font-medium text-slate-300 mb-1">Full Name *</label>
+                <label className="block font-medium text-[#4F5A64] mb-1">Full Name *</label>
                 <input
                   type="text"
                   required
@@ -477,7 +477,7 @@ const NewScreening = () => {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-medium text-slate-300 mb-1">Date of Birth</label>
+                  <label className="block font-medium text-[#4F5A64] mb-1">Date of Birth</label>
                   <input
                     type="date"
                     value={newPatientData.date_of_birth}
@@ -486,7 +486,7 @@ const NewScreening = () => {
                   />
                 </div>
                 <div>
-                  <label className="block font-medium text-slate-300 mb-1">Sex</label>
+                  <label className="block font-medium text-[#4F5A64] mb-1">Sex</label>
                   <select
                     value={newPatientData.sex}
                     onChange={e => setNewPatientData({...newPatientData, sex: e.target.value})}
@@ -499,7 +499,7 @@ const NewScreening = () => {
                 </div>
               </div>
               <div>
-                <label className="block font-medium text-slate-300 mb-1">Contact Email</label>
+                <label className="block font-medium text-[#4F5A64] mb-1">Contact Email</label>
                 <input
                   type="email"
                   placeholder="patient@example.com"
@@ -508,11 +508,11 @@ const NewScreening = () => {
                   className="w-full px-3 py-2 border rounded-lg"
                 />
               </div>
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-700/60">
+              <div className="flex justify-end gap-2 pt-3 border-t border-[#C9D5DE]/60">
                 <button
                   type="button"
                   onClick={() => setShowNewPatientModal(false)}
-                  className="px-4 py-2 border border-slate-700 rounded-lg text-slate-300 hover:bg-slate-800/60 font-medium"
+                  className="px-4 py-2 border border-[#C9D5DE] rounded-lg text-[#4F5A64] hover:bg-[#EEF3F6] font-medium"
                 >
                   Cancel
                 </button>

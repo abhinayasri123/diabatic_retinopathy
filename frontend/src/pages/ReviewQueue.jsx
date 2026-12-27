@@ -121,13 +121,13 @@ const ReviewQueue = () => {
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex items-center bg-slate-900/60 p-1 rounded-lg text-sm border border-slate-700/50">
+        <div className="flex items-center bg-[#EEF3F6] p-1 rounded-lg text-sm border border-[#DCE4EA]">
           <button
             onClick={() => setActiveTab('pending')}
             className={`px-4 py-1.5 rounded-md font-semibold transition ${
               activeTab === 'pending'
                 ? 'bg-primary-600 text-white shadow-md'
-                : 'text-slate-400 hover:text-slate-200'
+                : 'text-[#4F5A64] hover:text-[#1F2A33]'
             }`}
           >
             Pending Review ({pendingList.length})
@@ -137,7 +137,7 @@ const ReviewQueue = () => {
             className={`px-4 py-1.5 rounded-md font-semibold transition ${
               activeTab === 'completed'
                 ? 'bg-primary-600 text-white shadow-md'
-                : 'text-slate-400 hover:text-slate-200'
+                : 'text-[#4F5A64] hover:text-[#1F2A33]'
             }`}
           >
             Completed History ({completedList.length})
@@ -153,7 +153,7 @@ const ReviewQueue = () => {
             <h3 className="font-semibold text-slate-800 text-sm">
               {activeTab === 'pending' ? 'Screenings Awaiting Doctor Sign-Off' : 'Validated Clinical Screenings'}
             </h3>
-            <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-primary-500/20 text-cyan-300 border border-primary-500/30">
+            <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#EAF2F6] text-[#3373A5] border border-[#BFD7E2]">
               {activeTab === 'pending' ? pendingList.length : completedList.length} items
             </span>
           </div>
@@ -164,7 +164,7 @@ const ReviewQueue = () => {
             ) : activeTab === 'pending' ? (
               pendingList.length === 0 ? (
                 <div className="p-12 text-center text-slate-500">
-                  <CheckSquare className="w-10 h-10 mx-auto text-emerald-400 mb-2" />
+                  <CheckSquare className="w-10 h-10 mx-auto text-[#1D6E56] mb-2" />
                   <p className="font-semibold text-slate-700">Review Queue is Empty</p>
                   <p className="text-xs text-slate-400 mt-1">All AI predictions have been reviewed. Run a New Screening to populate.</p>
                 </div>
@@ -270,9 +270,9 @@ const ReviewQueue = () => {
                         onError={() => setImageError(true)}
                       />
                     ) : (
-                      <div className="flex flex-col items-center justify-center text-rose-400 p-4 text-center">
+                      <div className="flex flex-col items-center justify-center text-[#B42318] p-4 text-center">
                         <AlertCircle className="w-8 h-8 mb-1.5 text-rose-500" />
-                        <span className="text-xs font-semibold text-rose-300">Image File Unavailable</span>
+                        <span className="text-xs font-semibold text-[#B42318]">Image File Unavailable</span>
                         <span className="text-[10px] text-slate-400 mt-0.5">
                           Original photograph missing or unreadable. Clinical approval blocked.
                         </span>
@@ -459,7 +459,7 @@ const ReviewQueue = () => {
             </div>
           ) : (
             <div className="h-full flex flex-col items-center justify-center text-slate-400 p-8">
-              <Eye className="w-12 h-12 text-slate-300 mb-3" />
+              <Eye className="w-12 h-12 text-[#9BB0BC] mb-3" />
               <h4 className="text-base font-semibold text-slate-600">No Screening Selected</h4>
               <p className="text-xs text-slate-400 mt-1 text-center max-w-sm">
                 Select a pending screening record from the left panel to review fundus images, Grad-CAM activation, and submit clinician validation.

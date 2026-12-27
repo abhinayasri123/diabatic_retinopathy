@@ -90,10 +90,14 @@ class RealFLService:
         self._device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
         # Directories
-        self.output_dir = PROJECT_ROOT / "outputs"
-        self.models_dir = PROJECT_ROOT / "models"
-        self.output_dir.mkdir(parents=True, exist_ok=True)
-        self.models_dir.mkdir(parents=True, exist_ok=True)
+        is_vercel = os.getenv("VERCEL") == "1" or os.getenv("VERCEL_ENV") is not None
+        self.output_dir = Path("/tmp/outputs") if is_vercel else (PROJECT_ROOT / "outputs")
+        self.models_dir = Path("/tmp/models") if is_vercel else (PROJECT_ROOT / "models")
+        try:
+            self.output_dir.mkdir(parents=True, exist_ok=True)
+            self.models_dir.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            pass
 
         # Dataset info & state
         self._dataset_info = self._inspect_dataset()
