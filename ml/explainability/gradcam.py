@@ -1,7 +1,12 @@
 import os
 from pathlib import Path
-_cache_dir = str(Path(__file__).resolve().parent.parent.parent / ".cache" / "matplotlib")
-os.makedirs(_cache_dir, exist_ok=True)
+_is_vercel = os.getenv("VERCEL") == "1" or os.getenv("VERCEL_ENV") is not None
+_cache_dir = "/tmp/.cache/matplotlib" if _is_vercel else str(Path(__file__).resolve().parent.parent.parent / ".cache" / "matplotlib")
+try:
+    os.makedirs(_cache_dir, exist_ok=True)
+except OSError:
+    _cache_dir = "/tmp/.cache/matplotlib"
+    os.makedirs(_cache_dir, exist_ok=True)
 os.environ["MPLCONFIGDIR"] = _cache_dir
 
 import torch
