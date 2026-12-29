@@ -167,6 +167,9 @@ async def list_screenings(
     res = await db.execute(stmt)
     encounters = res.scalars().all()
 
+    from ..services.asset_store import list_stored_asset_filenames
+    stored_filenames = await list_stored_asset_filenames(db)
+
     results = []
     for enc in encounters:
         p_stmt = select(Patient).where(Patient.id == enc.patient_id)
@@ -193,31 +196,25 @@ async def list_screenings(
             rev_res = await db.execute(rev_stmt)
             rev = rev_res.scalar_one_or_none()
 
-        # Image existence validation
+        # Image existence validation (local disk OR DB-backed stored_assets for Vercel)
         img_url = None
         has_verified_image = False
         effective_img_p = retinal_img.file_path if retinal_img else (pred.image_path if pred else None)
         if effective_img_p:
-            if os.path.exists(effective_img_p):
-                img_url = f"/api/v1/uploads/{os.path.basename(effective_img_p)}"
+            img_base = os.path.basename(effective_img_p)
+            candidate = os.path.join(UPLOAD_DIR, img_base)
+            if os.path.exists(effective_img_p) or os.path.exists(candidate) or img_base in stored_filenames:
+                img_url = f"/api/v1/uploads/{img_base}"
                 has_verified_image = True
-            else:
-                candidate = os.path.join(UPLOAD_DIR, os.path.basename(effective_img_p))
-                if os.path.exists(candidate):
-                    img_url = f"/api/v1/uploads/{os.path.basename(effective_img_p)}"
-                    has_verified_image = True
 
         gc_url = None
         has_gc = False
         if pred and pred.gradcam_path:
-            if os.path.exists(pred.gradcam_path):
-                gc_url = f"/api/v1/uploads/{os.path.basename(pred.gradcam_path)}"
+            gc_base = os.path.basename(pred.gradcam_path)
+            candidate_gc = os.path.join(UPLOAD_DIR, gc_base)
+            if os.path.exists(pred.gradcam_path) or os.path.exists(candidate_gc) or gc_base in stored_filenames:
+                gc_url = f"/api/v1/uploads/{gc_base}"
                 has_gc = True
-            else:
-                candidate_gc = os.path.join(UPLOAD_DIR, os.path.basename(pred.gradcam_path))
-                if os.path.exists(candidate_gc):
-                    gc_url = f"/api/v1/uploads/{os.path.basename(pred.gradcam_path)}"
-                    has_gc = True
 
         if has_image is True and not has_verified_image:
             continue
@@ -265,6 +262,9 @@ async def list_xai_eligible_cases(
     res = await db.execute(stmt)
     encounters = res.scalars().all()
 
+    from ..services.asset_store import list_stored_asset_filenames
+    stored_filenames = await list_stored_asset_filenames(db)
+
     eligible = []
     for enc in encounters:
         p_stmt = select(Patient).where(Patient.id == enc.patient_id)
@@ -288,21 +288,21 @@ async def list_xai_eligible_cases(
         if not effective_img_p:
             continue
 
-        resolved_img = None
-        if os.path.exists(effective_img_p):
-            resolved_img = effective_img_p
-        else:
-            candidate = os.path.join(UPLOAD_DIR, os.path.basename(effective_img_p))
-            if os.path.exists(candidate):
-                resolved_img = candidate
-
-        if not resolved_img:
-            continue  # Must have physical image on disk
+        img_base = os.path.basename(effective_img_p)
+        candidate = os.path.join(UPLOAD_DIR, img_base)
+        has_local_or_db_img = (
+            os.path.exists(effective_img_p)
+            or os.path.exists(candidate)
+            or img_base in stored_filenames
+        )
+        if not has_local_or_db_img:
+            continue  # Must have physical image on disk or in stored_assets
 
         gc_url = None
         if pred and pred.gradcam_path:
-            if os.path.exists(pred.gradcam_path) or os.path.exists(os.path.join(UPLOAD_DIR, os.path.basename(pred.gradcam_path))):
-                gc_url = f"/api/v1/uploads/{os.path.basename(pred.gradcam_path)}"
+            gc_base = os.path.basename(pred.gradcam_path)
+            if os.path.exists(pred.gradcam_path) or os.path.exists(os.path.join(UPLOAD_DIR, gc_base)) or gc_base in stored_filenames:
+                gc_url = f"/api/v1/uploads/{gc_base}"
 
         eligible.append({
             "id": enc.id,
@@ -313,7 +313,7 @@ async def list_xai_eligible_cases(
             "status": enc.status,
             "encounter_date": enc.encounter_date.isoformat(),
             "has_image": True,
-            "image_url": f"/api/v1/uploads/{os.path.basename(resolved_img)}",
+            "image_url": f"/api/v1/uploads/{img_base}",
             "has_gradcam": bool(gc_url),
             "gradcam_url": gc_url,
             "predicted_grade": pred.predicted_class if pred else None,
@@ -398,20 +398,23 @@ async def get_screening_detail(
             "quality_status": im.quality_status
         } for im in images
     ]
-    if not images_payload and pred and pred.image_path and os.path.exists(pred.image_path):
-        q = assess_image_quality(pred.image_path)
-        images_payload = [
-            {
-                "id": f"pred-{pred.id}",
-                "filename": pred.image_filename or os.path.basename(pred.image_path),
-                "file_path": pred.image_path,
-                "image_url": f"/api/v1/uploads/{os.path.basename(pred.image_path)}",
-                "blur_score": q.get("blur_score", 0.0),
-                "mean_luminance": q.get("mean_luminance", 0.0),
-                "is_gradable": q.get("is_gradable", False),
-                "quality_status": q.get("quality_status", "UNKNOWN")
-            }
-        ]
+    if not images_payload and pred and pred.image_path:
+        from ..services.asset_store import hydrate_asset_from_db
+        hydrated_p = await hydrate_asset_from_db(db, pred.image_path, UPLOAD_DIR)
+        if hydrated_p and os.path.exists(hydrated_p):
+            q = assess_image_quality(hydrated_p)
+            images_payload = [
+                {
+                    "id": f"pred-{pred.id}",
+                    "filename": pred.image_filename or os.path.basename(hydrated_p),
+                    "file_path": hydrated_p,
+                    "image_url": f"/api/v1/uploads/{os.path.basename(hydrated_p)}",
+                    "blur_score": q.get("blur_score", 0.0),
+                    "mean_luminance": q.get("mean_luminance", 0.0),
+                    "is_gradable": q.get("is_gradable", False),
+                    "quality_status": q.get("quality_status", "UNKNOWN")
+                }
+            ]
 
     return {
         "encounter": {

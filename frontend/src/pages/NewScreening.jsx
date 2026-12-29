@@ -204,8 +204,8 @@ const NewScreening = () => {
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">New DR Screening</h1>
-          <p className="text-sm font-medium text-slate-400">Multimodal Retinal Fundus Classification & Clinical Decision Support</p>
+          <h1 className="text-2xl font-bold text-[#1F2A33]">New DR Screening</h1>
+          <p className="text-sm font-medium text-[#4F5A64]">Multimodal Retinal Fundus Classification & Clinical Decision Support</p>
         </div>
 
       {/* Step indicator */}

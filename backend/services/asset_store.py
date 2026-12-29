@@ -36,6 +36,16 @@ async def save_asset_to_db(db: AsyncSession, file_path: Optional[str]) -> bool:
         return False
 
 
+async def list_stored_asset_filenames(db: AsyncSession) -> set[str]:
+    """Return the set of filenames persisted in stored_assets (single lightweight query)."""
+    try:
+        res = await db.execute(select(StoredAsset.filename))
+        return {row[0] for row in res.all() if row[0]}
+    except Exception as exc:
+        print(f"[AssetStore] Failed listing stored assets: {exc}")
+        return set()
+
+
 async def hydrate_asset_from_db(db: AsyncSession, filename_or_path: Optional[str], target_dir: str) -> Optional[str]:
     """Ensure a file exists in target_dir; if missing on disk, restore it from stored_assets."""
     if not filename_or_path:
