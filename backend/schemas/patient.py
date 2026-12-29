@@ -1,6 +1,6 @@
 from datetime import date, datetime
 from typing import Optional, List, Any
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, field_validator
 
 class EHRRecordBase(BaseModel):
     age: Optional[int] = None
@@ -37,6 +37,13 @@ class PatientBase(BaseModel):
     date_of_birth: date
     sex: str
     contact_email: Optional[EmailStr] = None
+
+    @field_validator("contact_email", mode="before")
+    @classmethod
+    def empty_email_to_none(cls, v):
+        if isinstance(v, str) and not v.strip():
+            return None
+        return v
 
 class PatientCreate(PatientBase):
     pass

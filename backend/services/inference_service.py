@@ -25,6 +25,7 @@ os.makedirs(_cache_dir, exist_ok=True)
 os.environ["MPLCONFIGDIR"] = _cache_dir
 os.environ["NO_ALBUMENTATIONS_UPDATE"] = "1"
 
+import gc
 import json
 import shutil
 from collections import namedtuple
@@ -109,6 +110,8 @@ class InferenceService:
                 ckpt = torch.load(str(loaded_path), map_location=self.device)
                 state = ckpt.get("model_state_dict", ckpt)
                 self.cnn_model.load_state_dict(state)
+                del ckpt, state
+                gc.collect()
                 self.cnn_model.to(self.device)
                 self.cnn_model.eval()
                 self.is_demo_mode = False
@@ -127,11 +130,8 @@ class InferenceService:
             self.cnn_model = None
             self.is_demo_mode = True
 
-        # 2. Load EHR preprocessor
+        # 2. Load EHR preprocessor (multimodal model is lazy-loaded on demand to reduce startup RAM)
         self._load_ehr_preprocessor()
-
-        # 3. Load Multimodal model
-        self._load_multimodal_model()
 
     def _load_ehr_preprocessor(self):
         try:
@@ -171,6 +171,8 @@ class InferenceService:
                 ckpt = torch.load(str(mm_ckpt), map_location=self.device)
                 state = ckpt.get("model_state_dict", ckpt)
                 self.multimodal_model.load_state_dict(state)
+                del ckpt, state
+                gc.collect()
                 self.multimodal_model.to(self.device)
                 self.multimodal_model.eval()
                 print(f"[InferenceService] Successfully loaded trained Multimodal checkpoint: {mm_ckpt}")

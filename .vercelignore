@@ -1,0 +1,31 @@
+# Exclude non-runtime files from Vercel serverless bundle
+cloudflared.exe
+*.log
+*.bak
+*.db
+*.sqlite3
+.env
+.env.*
+.git/
+.cache/
+backend/.cache/
+
+# Unused large videos (no longer used in light clinical theme)
+frontend/dist/videos/
+frontend/public/videos/
+frontend/node_modules/
+
+# Development, training & test directories
+notebooks/
+tests/
+test_benchmark_dataset/
+scripts/
+data/retinal/
+data/non_retinal/
+reports/*.pdf
+uploads/*
+
+# Container configs not used by Vercel
+Dockerfile
+docker-compose.yml
+render.yaml
