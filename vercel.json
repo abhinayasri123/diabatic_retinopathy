@@ -1,3 +1,8 @@
 {
-  "version": 2
+  "version": 2,
+  "functions": {
+    "backend/main.py": {
+      "excludeFiles": "{cloudflared.exe,*.log,*.bak,*.db,*.sqlite3,frontend/dist/videos/**,frontend/public/videos/**,frontend/node_modules/**,notebooks/**,tests/**,test_benchmark_dataset/**,scripts/**,data/retinal/**,data/non_retinal/**,reports/*.pdf,uploads/**}"
+    }
+  }
 }
