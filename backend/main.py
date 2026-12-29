@@ -48,12 +48,37 @@ async def lifespan(app: FastAPI):
     os.makedirs(upload_dir, exist_ok=True)
     os.makedirs(reports_dir, exist_ok=True)
 
-    # Initialize schema if not disabled by test runners
+    # Initialize schema and seed default accounts idempotently if not disabled by test runners
     if os.getenv("SKIP_CREATE_TABLES") != "1":
         try:
             await create_tables()
         except Exception:
             pass
+        try:
+            async with async_sessionmaker_factory() as session:
+                default_users = [
+                    ("clinician@dr-screening.com", "clinician123", "Dr. Evelyn Reed, MD", "clinician"),
+                    ("admin@dr-screening.com", "admin123", "System Administrator", "admin"),
+                    ("technician@dr-screening.com", "tech123", "Ophthalmic Technician", "technician"),
+                    ("researcher@dr-screening.com", "research123", "Clinical AI Researcher", "researcher"),
+                ]
+                created_any = False
+                for email, raw_pw, full_name, role in default_users:
+                    res = await session.execute(select(User).where(User.email == email))
+                    if res.scalar_one_or_none() is None:
+                        session.add(User(
+                            email=email,
+                            hashed_password=get_password_hash(raw_pw),
+                            full_name=full_name,
+                            role=role,
+                            is_active=True,
+                        ))
+                        created_any = True
+                if created_any:
+                    await session.commit()
+                    print("[Startup] Seeded default clinical portal accounts.")
+        except Exception as exc:
+            print(f"[Startup] Default user seeding skipped: {exc}")
 
     yield
 
@@ -144,4 +169,4 @@ if os.path.exists(frontend_dist):
         file_path = os.path.join(frontend_dist, full_path)
         if os.path.isfile(file_path):
             return FileResponse(file_path)
-        return FileResponse(os.path.join(frontend_dist, "index.html"))
+        return FileResponse(os.path.join(frontend_dist, "index.html"), headers={"Cache-Control": "no-store"})
