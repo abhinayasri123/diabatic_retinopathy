@@ -140,12 +140,23 @@ const PatientDetail = () => {
 
                   return (
                     <div key={pred.id} className="p-5 hover:bg-slate-50 transition flex flex-col sm:flex-row gap-4 items-start">
-                      {/* Fundus Thumbnail */}
-                      <div className="w-24 h-24 bg-black rounded-lg overflow-hidden flex-shrink-0 flex items-center justify-center">
-                        {pred.image_url ? (
-                          <img src={pred.image_url} alt="Fundus" className="w-full h-full object-cover" />
-                        ) : (
-                          <FileImage className="w-8 h-8 text-slate-500" />
+                      {/* Fundus + Grad-CAM Thumbnails Side-by-Side */}
+                      <div className="flex gap-2 flex-shrink-0">
+                        <div className="w-24 h-24 bg-black rounded-lg overflow-hidden flex items-center justify-center border border-[#DCE4EA]" title="Original Retinal Fundus">
+                          {pred.image_url ? (
+                            <a href={pred.image_url} target="_blank" rel="noreferrer" className="w-full h-full block">
+                              <img src={pred.image_url} alt="Fundus" className="w-full h-full object-cover" />
+                            </a>
+                          ) : (
+                            <FileImage className="w-7 h-7 text-slate-500" />
+                          )}
+                        </div>
+                        {pred.gradcam_url && (
+                          <div className="w-24 h-24 bg-black rounded-lg overflow-hidden flex items-center justify-center border border-[#6FA3B6]" title="Grad-CAM Lesion Heatmap">
+                            <a href={pred.gradcam_url} target="_blank" rel="noreferrer" className="w-full h-full block">
+                              <img src={pred.gradcam_url} alt="Grad-CAM" className="w-full h-full object-cover" />
+                            </a>
+                          </div>
                         )}
                       </div>
 

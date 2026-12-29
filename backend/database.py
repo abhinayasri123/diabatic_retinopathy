@@ -22,25 +22,45 @@ DATABASE_URL = os.getenv("DATABASE_URL", default_db)
 if IS_VERCEL and ("sqlite" in DATABASE_URL) and ("///./" in DATABASE_URL):
     DATABASE_URL = DATABASE_URL.replace("///./", "////tmp/")
 
-# In production (e.g., Render, Railway, Supabase), PostgreSQL URLs start with postgres:// or postgresql://
-# SQLAlchemy async requires postgresql+asyncpg://
+# In production (e.g., Neon, Supabase, Render, Railway), PostgreSQL URLs start with postgres:// or postgresql://
+# SQLAlchemy async requires postgresql+asyncpg:// and asyncpg rejects sslmode/channel_binding query params
+pg_use_ssl = False
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+asyncpg://", 1)
 elif DATABASE_URL.startswith("postgresql://") and not DATABASE_URL.startswith("postgresql+asyncpg://"):
     DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+asyncpg://", 1)
 
-# Create AsyncEngine with NullPool for SQLite to prevent cross-thread lock deadlocks
+if "postgresql+asyncpg://" in DATABASE_URL and "?" in DATABASE_URL:
+    from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
+    parts = urlsplit(DATABASE_URL)
+    q = []
+    for k, v in parse_qsl(parts.query, keep_blank_values=True):
+        if k.lower() == "sslmode":
+            if v.lower() in ("require", "verify-ca", "verify-full"):
+                pg_use_ssl = True
+            continue
+        if k.lower() == "channel_binding":
+            continue
+        q.append((k, v))
+    DATABASE_URL = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(q), parts.fragment))
+
+# Create AsyncEngine with NullPool for SQLite (and serverless Postgres) to prevent connection leaks
 engine_kwargs = {"echo": False}
 if "sqlite" in DATABASE_URL:
     engine_kwargs["poolclass"] = NullPool
     engine_kwargs["connect_args"] = {"check_same_thread": False}
 else:
-    engine_kwargs.update({
-        "pool_size": 10,
-        "max_overflow": 20,
-        "pool_recycle": 1800,
-        "pool_pre_ping": True
-    })
+    if IS_VERCEL:
+        engine_kwargs["poolclass"] = NullPool
+    else:
+        engine_kwargs.update({
+            "pool_size": 10,
+            "max_overflow": 20,
+            "pool_recycle": 1800,
+            "pool_pre_ping": True
+        })
+    if pg_use_ssl:
+        engine_kwargs["connect_args"] = {"ssl": True}
 
 engine = create_async_engine(DATABASE_URL, **engine_kwargs)
 

@@ -521,6 +521,9 @@ async def upload_screening_image(
     await db.commit()
     await db.refresh(retinal_img)
 
+    from ..services.asset_store import save_asset_to_db
+    await save_asset_to_db(db, saved_path)
+
     await log_audit_event(
         db=db,
         action="IMAGE_UPLOADED",
@@ -562,10 +565,14 @@ async def run_screening_prediction(
     if not retinal_img:
         raise HTTPException(status_code=400, detail="No fundus image uploaded for this screening encounter.")
 
+    from ..services.asset_store import hydrate_asset_from_db, save_asset_to_db
+    hydrated_img = await hydrate_asset_from_db(db, retinal_img.file_path, UPLOAD_DIR)
+    effective_img_path = hydrated_img or retinal_img.file_path
+
     # Run actual CNN inference (if image has borderline optical quality, it will be marked INCONCLUSIVE)
     inf_service = get_inference_service()
     try:
-        pred_result = inf_service.predict(image_path=retinal_img.file_path, mode="image_only")
+        pred_result = inf_service.predict(image_path=effective_img_path, mode="image_only")
     except ValueError as ve:
         raise HTTPException(status_code=422, detail=str(ve))
     except Exception as e:
@@ -576,9 +583,11 @@ async def run_screening_prediction(
     if inf_service.gradcam_explainer:
         try:
             gradcam_path = inf_service.generate_gradcam(
-                image_path=retinal_img.file_path,
+                image_path=effective_img_path,
                 target_class=pred_result.predicted_class
             )
+            if gradcam_path and os.path.exists(gradcam_path):
+                await save_asset_to_db(db, gradcam_path)
         except Exception as e:
             print(f"[Screening] Grad-CAM generation warning: {e}")
 
@@ -681,7 +690,9 @@ async def generate_screening_gradcam(
         pred_res = await db.execute(pred_stmt)
         pred = pred_res.scalar_one_or_none()
 
-    effective_image_path = retinal_img.file_path if retinal_img else (pred.image_path if pred else None)
+    from ..services.asset_store import hydrate_asset_from_db, save_asset_to_db
+    raw_image_path = retinal_img.file_path if retinal_img else (pred.image_path if pred else None)
+    effective_image_path = await hydrate_asset_from_db(db, raw_image_path, UPLOAD_DIR)
     if not effective_image_path or not os.path.exists(effective_image_path):
         raise HTTPException(status_code=400, detail="No fundus image file found on server for this screening.")
 
@@ -699,6 +710,8 @@ async def generate_screening_gradcam(
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Grad-CAM generation failed: {str(e)}")
+
+    await save_asset_to_db(db, gradcam_path)
 
     if pred:
         pred.gradcam_path = gradcam_path
@@ -877,6 +890,10 @@ async def download_screening_pdf(
     pdf_filename = f"Report_{enc.case_number}.pdf"
     pdf_path = os.path.join(REPORTS_DIR, pdf_filename)
 
+    from ..services.asset_store import hydrate_asset_from_db
+    hydrated_orig = await hydrate_asset_from_db(db, retinal_img.file_path if retinal_img else (pred.image_path if pred else None), UPLOAD_DIR)
+    hydrated_gc = await hydrate_asset_from_db(db, pred.gradcam_path, UPLOAD_DIR)
+
     from ..services.pdf_report_service import generate_screening_pdf
     generate_screening_pdf(
         report_output_path=pdf_path,
@@ -905,8 +922,8 @@ async def download_screening_pdf(
             "followup_urgency": rev.followup_urgency if rev else "Routine",
             "review_timestamp": rev.review_timestamp.strftime("%Y-%m-%d %H:%M UTC") if rev and rev.review_timestamp else "Pending"
         },
-        original_image_path=retinal_img.file_path if retinal_img else None,
-        gradcam_image_path=pred.gradcam_path,
+        original_image_path=hydrated_orig,
+        gradcam_image_path=hydrated_gc,
         model_version=pred.model_version
     )
 

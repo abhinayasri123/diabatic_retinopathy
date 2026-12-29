@@ -8,6 +8,7 @@ from .audit import AuditEvent
 from .model_registry import ModelVersion, TrainingRun, EvaluationRun
 from .screening import ScreeningEncounter, RetinalImage, ClinicalMetadata
 from .federated import FederatedExperiment, FederatedRound, FederatedClient
+from .stored_asset import StoredAsset
 
 __all__ = [
     "Base",
@@ -25,5 +26,6 @@ __all__ = [
     "ClinicalMetadata",
     "FederatedExperiment",
     "FederatedRound",
-    "FederatedClient"
+    "FederatedClient",
+    "StoredAsset"
 ]

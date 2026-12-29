@@ -114,10 +114,24 @@ app.include_router(metrics.router, prefix="/api/v1")
 app.include_router(metrics.router, prefix="/api/v1/metrics")
 app.include_router(models_admin.router, prefix="/api/v1")
 
-# Mount static uploads
+# Serve uploaded fundus images & Grad-CAM overlays (disk cache + DB-backed fallback for Vercel)
 upload_dir = "/tmp/uploads" if IS_VERCEL else os.path.abspath(PROJECT_ROOT / "uploads")
 os.makedirs(upload_dir, exist_ok=True)
-app.mount("/api/v1/uploads", StaticFiles(directory=upload_dir), name="uploads")
+
+@app.get("/api/v1/uploads/{filename}")
+async def serve_upload_asset(filename: str):
+    safe_name = os.path.basename(filename)
+    if not safe_name:
+        raise HTTPException(status_code=404, detail="Not found")
+    local_path = os.path.join(upload_dir, safe_name)
+    if os.path.isfile(local_path):
+        return FileResponse(local_path, headers={"Cache-Control": "public, max-age=86400"})
+    from .services.asset_store import hydrate_asset_from_db
+    async with async_sessionmaker_factory() as session:
+        hydrated = await hydrate_asset_from_db(session, safe_name, upload_dir)
+    if hydrated and os.path.isfile(hydrated):
+        return FileResponse(hydrated, headers={"Cache-Control": "public, max-age=86400"})
+    raise HTTPException(status_code=404, detail="Image not found")
 
 # Health endpoints compliant with Section 14
 @app.get("/health/live")

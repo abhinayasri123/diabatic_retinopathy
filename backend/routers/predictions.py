@@ -224,6 +224,12 @@ async def create_prediction(
         print(f"[Predictions] Grad-CAM generation note: {g_err}")
         gradcam_path = None
 
+    # Persist images to DB (stored_assets) so serverless Vercel instances share uploads & Grad-CAM
+    from ..services.asset_store import save_asset_to_db
+    await save_asset_to_db(db, file_path)
+    if gradcam_path and os.path.exists(gradcam_path):
+        await save_asset_to_db(db, gradcam_path)
+
     # Save prediction to DB with PENDING review status
     db_pred = Prediction(
         patient_id=patient.id,
